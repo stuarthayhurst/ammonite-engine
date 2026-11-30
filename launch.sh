@@ -10,7 +10,12 @@
 #  - Set USE_VALGRIND_PATH to use a specific path to the valgrind binary
 #Any unrecognised arguments will be passed to the target
 
-buildDir="build"
+if [[ -z $BUILD_DIR ]]; then
+  buildDir="build"
+else
+  buildDir="$BUILD_DIR"
+fi
+
 NEW_LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$buildDir:libtangle/build"
 
 target=""
