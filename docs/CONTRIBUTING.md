@@ -12,15 +12,13 @@
 
 ## Build system:
   - ### Targets:
-    - `build`, `all`, `tests`, `debug`, `library`, `demo`, `maths` and `lint*` support `-j[CORE COUNT]`
+    - `build`, `all`, `debug`, `library`, `demo` and `lint` support `-j[CORE COUNT]`
     - `make build` - Builds the demo
-    - `make all` - Builds the demo and the tests
-    - `make tests` - Builds the tests
+    - `make all` - Builds the demo
     - `make debug` - Runs `make build` in debug mode
     - `make debug-all` - Runs `make all` in debug mode
     - `make library` - Builds `build/libammonite.so`
     - `make demo` - Builds a demo binary, a working demonstration of the renderer
-    - `make maths` - Builds a test program for the maths
     - `make install` - Installs `libammonite.so` to the system
       - The install path can be configured, by setting the environment variable `INSTALL_DIR`
     - `make headers` - Installs Ammonite headers and `ammonite.pc` to the system
@@ -29,8 +27,6 @@
       - Custom install locations must be specified the same way as they were installed
     - `make icons` - Creates `assets/icons/icon-*.png` from `assets/icons/icon.svg`
     - `make lint` - Lints the engine and calling code using `clang-tidy`
-      - `make lint_tests` - Only lints the test implementations in `src/tests/`
-      - `make lint_all` - Lints everything
     - `make clean` - Cleans the build area (`build/`) and default runtime cache (`cache/`)
     - `make cache` - Clears the default runtime binary cache, useful if running into issues with caching
   - ### Flags:
@@ -39,7 +35,7 @@
     - `ARCH`: `[microarchitecture]` - Target a specific microarchitecture, defaults to `native`
     - `USE_LLVM_CPP`: `true / false` - Link against `libc++` instead of `libstdc++`
     - `USE_SYSTEM`: `true / false` - Use the system copy of Ammonite's headers, library and package config for the client code
-      - Additionally, use the system's copy of `libtangle` for the library and client code
+      - Additionally, use the system's copies of `libplankton` and `libtangle` for the library and client code
     - `CHECK_ADDRESS`: `true / false` - Enables `-fsanitize=address` for runtime memory error checking
     - `CHECK_UNDEFINED`: `true / false` - Enables `-fsanitize=undefined` for runtime undefined behaviour checking
     - `CHECK_THREADS`: `true / false` - Enables `-fsanitize=thread` for runtime data race checking 

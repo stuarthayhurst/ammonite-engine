@@ -1,5 +1,6 @@
 #Up-to-date for clang-tidy-23
 #Changes must by copied to libtangle (https://github.com/stuarthayhurst/libtangle)
+#Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
 
 ---
 Checks: [
@@ -270,7 +271,7 @@ CheckOptions:
   - key: misc-const-correctness.WarnPointersAsValues
     value: true
   - key: misc-include-cleaner.IgnoreHeaders
-    value: glm/.*;epoxy/.*;experimental/.*
+    value: epoxy/.*
   - key: readability-operators-representation.BinaryOperators
     value: '&&;&=;&;|;~;!;!=;||;|=;^;^='
   - key: readability-operators-representation.OverloadedOperators

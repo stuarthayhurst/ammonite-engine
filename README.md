@@ -12,6 +12,7 @@
 ## Features:
   - Multi-threaded model loading, using `libtangle` and `libassimp`
     - Includes support for raw mesh and material uploads, demoed with a torus
+  - Vectorised maths, using `libplankton`
   - Shader program caching with a custom hash
   - Key binding and mouse input support
   - Camera path support
@@ -36,6 +37,7 @@
 
 ## Building + installing libammonite:
   - Set up `libtangle`, optionally using the [submodule](#libtangle)
+  - Set up `libplankton`, optionally using the [submodule](#libplankton)
   - `make library`
   - `sudo make install`
   - Optionally, run `sudo make headers` to install the headers
@@ -103,16 +105,19 @@
   - `coreutils`
   - `sed`
   - `python3`
-  - `libtangle`
-    - This can be provided by the system or used in-place
-    - The [submodule](#libtangle) can be used to provide both options
   - `g++` **OR** `clang++`
     - If using clang++, use `CXX="clang++" make [TARGET]`
       - `USE_LLVM_CPP=true` might be useful for systems without (a new enough) GCC
     - When swapping between different compilers, run `make clean`
   - ### Libraries:
-    - `libglm-dev libglfw3-dev libepoxy-dev libstb-dev libassimp-dev`
+    - `libglfw3-dev libepoxy-dev libstb-dev libassimp-dev`
     - `libdecor-0-0 libdecor-0-plugin-1-gtk` are required for Wayland window decorations
+    - `libtangle`
+      - This can be provided by the system or used in-place
+      - The [submodule](#libtangle) can be used to provide both options
+    - `libplankton`
+      - This can be provided by the system or used in-place
+      - The [submodule](#libplankton) can be used to provide both options
   - ### Linting:
     - `clang-tidy (22+)`
   - ### Icons:
@@ -126,6 +131,16 @@
   - To use `libtangle` as part of the system instead of in-place:
     - Run `sudo make -C libtangle install headers`
     - Pass `USE_SYSTEM=true` to any `make` commands to use the system copy of `libtangle`
+      - For client code compilation recipes, this will also attempt to use the system copy of Ammonite
+      - Make sure Ammonite is installed to the system before using `USE_SYSTEM=true make build`
+      - The library can be built separately using `make library`, then installed with `sudo make install headers`
+
+## libplankton:
+  - Run `./scripts/update-submodules.sh` to clone the `libplankton` submodule
+    - Alternatively, pass `--recurse-submodules` when cloning this repository
+  - To use `libplankton` as part of the system instead of in-place:
+    - Run `sudo make -C libplankton headers`
+    - Pass `USE_SYSTEM=true` to any `make` commands to use the system copy of `libplankton`
       - For client code compilation recipes, this will also attempt to use the system copy of Ammonite
       - Make sure Ammonite is installed to the system before using `USE_SYSTEM=true make build`
       - The library can be built separately using `make library`, then installed with `sudo make install headers`
@@ -148,6 +163,7 @@
   - [Bad Hash Museum](https://github.com/stuarthayhurst/bad-hash-museum): Tools and hashes written for the shader cache hash used here
   - [Crystal Assembly Viewer](https://github.com/stuarthayhurst/crystal-assembly-viewer): A tool to locally inspect compiler output, written to optimise the maths functions
   - [libtangle](https://github.com/stuarthayhurst/libtangle): A C++ thread pool created from the thread pool written for this project
+  - [libplankton](https://github.com/stuarthayhurst/libplankton): A C++ vectorised maths library created from the maths helpers in this project
 
 ## Credits:
   - Some models in `assets/` may have been created by third parties, attribution can be found in `docs/CREDITS.md`
