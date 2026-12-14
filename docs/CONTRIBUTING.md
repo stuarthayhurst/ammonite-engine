@@ -1,7 +1,7 @@
 # Contributing to Ammonite
 ## Overview:
   - Contributions and pull requests are very welcome, this project can always use extra help
-    - All contributions must be allowed under the license (`LICENCE.md`)
+    - All contributions must be allowed under the licence (`LICENCE.md`)
     - All contributions must abide by the Code of Conduct (`docs/CODE_OF_CONDUCT.md`)
   - The general process to contribute would be as follows:
     - Fork the project, optionally create a branch from that
