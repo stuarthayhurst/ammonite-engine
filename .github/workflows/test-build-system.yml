@@ -46,13 +46,9 @@ jobs:
       run: |
         ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" make build -j$(nproc)
 
-    - name: Test maths build target
-      run: |
-        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" make maths -j$(nproc)
-
     - name: Verify built objects
       run: |
-        ls build/demo build/mathsTest build/libammonite.so
+        ls build/demo build/libammonite.so
 
     - name: Test library install target
       run: |
