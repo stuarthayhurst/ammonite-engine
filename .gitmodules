@@ -1,3 +1,6 @@
 [submodule "libtangle"]
 	path = libtangle
 	url = https://github.com/stuarthayhurst/libtangle.git
+[submodule "libplankton"]
+	path = libplankton
+	url = https://github.com/stuarthayhurst/libplankton.git
