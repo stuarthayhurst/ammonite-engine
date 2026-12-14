@@ -1,6 +1,7 @@
+#include <plankton/plankton.hpp>
+
 #include "lighting.hpp"
 
-#include "../maths/vector.hpp"
 #include "../utils/id.hpp"
 
 namespace ammonite {
@@ -8,15 +9,15 @@ namespace ammonite {
     namespace properties {
       namespace {
         //Default ambient light
-        ammonite::Vec<float, 3> ambientLight {0.0f, 0.0f, 0.0f};
+        plankton::Vec<float, 3> ambientLight {0.0f, 0.0f, 0.0f};
       }
 
-      void setAmbientLight(const ammonite::Vec<float, 3>& ambient) {
-        ammonite::copy(ambient, ambientLight);
+      void setAmbientLight(const plankton::Vec<float, 3>& ambient) {
+        plankton::copy(ambient, ambientLight);
       }
 
-      void getAmbientLight(ammonite::Vec<float, 3>& ambient) {
-        ammonite::copy(ambientLight, ambient);
+      void getAmbientLight(plankton::Vec<float, 3>& ambient) {
+        plankton::copy(ambientLight, ambient);
       }
 
       /*
@@ -24,24 +25,24 @@ namespace ammonite {
          not necessarily where it's being rendered
        - This only matters when the light is linked to a model
       */
-      void getPosition(AmmoniteId lightId, ammonite::Vec<float, 3>& position) {
+      void getPosition(AmmoniteId lightId, plankton::Vec<float, 3>& position) {
         const internal::LightSource* const lightSource = lighting::internal::getLightSourcePtr(lightId);
         if (lightSource == nullptr) {
-          ammonite::set(position, 0.0f);
+          plankton::set(position, 0.0f);
           return;
         }
 
-        ammonite::copy(lightSource->position, position);
+        plankton::copy(lightSource->position, position);
       }
 
-      void getColour(AmmoniteId lightId, ammonite::Vec<float, 3>& colour) {
+      void getColour(AmmoniteId lightId, plankton::Vec<float, 3>& colour) {
         const internal::LightSource* const lightSource = lighting::internal::getLightSourcePtr(lightId);
         if (lightSource == nullptr) {
-          ammonite::set(colour, 0.0f);
+          plankton::set(colour, 0.0f);
           return;
         }
 
-        ammonite::copy(lightSource->diffuse, colour);
+        plankton::copy(lightSource->diffuse, colour);
       }
 
       float getPower(AmmoniteId lightId) {
@@ -54,18 +55,18 @@ namespace ammonite {
       }
 
       //Changes to light positions are recorded but not rendered while linked to a model
-      void setPosition(AmmoniteId lightId, const ammonite::Vec<float, 3>& position) {
+      void setPosition(AmmoniteId lightId, const plankton::Vec<float, 3>& position) {
         internal::LightSource* const lightSource = lighting::internal::getLightSourcePtr(lightId);
         if (lightSource != nullptr) {
-          ammonite::copy(position, lightSource->position);
+          plankton::copy(position, lightSource->position);
           lighting::internal::setLightSourcesChanged();
         }
       }
 
-      void setColour(AmmoniteId lightId, const ammonite::Vec<float, 3>& colour) {
+      void setColour(AmmoniteId lightId, const plankton::Vec<float, 3>& colour) {
         internal::LightSource* const lightSource = lighting::internal::getLightSourcePtr(lightId);
         if (lightSource != nullptr) {
-          ammonite::copy(colour, lightSource->diffuse);
+          plankton::copy(colour, lightSource->diffuse);
           lighting::internal::setLightSourcesChanged();
         }
       }

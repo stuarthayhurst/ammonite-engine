@@ -10,12 +10,13 @@
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
 #include <assimp/types.h>
+
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "../models.hpp"
 
 #include "../../graphics/textures.hpp"
-#include "../../maths/vector.hpp"
 #include "../../utils/debug.hpp"
 
 /*
@@ -82,7 +83,7 @@ namespace ammonite {
           aiColor3D aiColour(0.0f, 0.0f, 0.0f);
           materialPtr->Get(colourKey.key, colourKey.type, colourKey.index, aiColour);
 
-          const ammonite::Vec<float, 3> colour = {aiColour.r, aiColour.g, aiColour.b};
+          const plankton::Vec<float, 3> colour = {aiColour.r, aiColour.g, aiColour.b};
           return ammonite::textures::internal::loadSolidTexture(colour);
         }
 
@@ -155,14 +156,14 @@ namespace ammonite {
           //Fill the mesh with vertex data
           bool hasWarnedMesh = false;
           for (unsigned int i = 0; i < meshPtr->mNumVertices; i++) {
-            ammonite::set(newMesh->vertexData[i].vertex, meshPtr->mVertices[i].x,
+            plankton::set(newMesh->vertexData[i].vertex, meshPtr->mVertices[i].x,
                           meshPtr->mVertices[i].y, meshPtr->mVertices[i].z);
 
-            ammonite::set(newMesh->vertexData[i].normal, meshPtr->mNormals[i].x,
+            plankton::set(newMesh->vertexData[i].normal, meshPtr->mNormals[i].x,
                           meshPtr->mNormals[i].y, meshPtr->mNormals[i].z);
 
             if (meshPtr->mTextureCoords[0] != nullptr) {
-              ammonite::set(newMesh->vertexData[i].texturePoint,
+              plankton::set(newMesh->vertexData[i].texturePoint,
                             meshPtr->mTextureCoords[0][i].x,
                             meshPtr->mTextureCoords[0][i].y);
             } else {
@@ -170,7 +171,7 @@ namespace ammonite {
                 tangle::utils::warning << "Missing texture coordinate data for mesh" << std::endl;
                 hasWarnedMesh = true;
               }
-              ammonite::set(newMesh->vertexData[i].texturePoint, 0.0f);
+              plankton::set(newMesh->vertexData[i].texturePoint, 0.0f);
             }
           }
 

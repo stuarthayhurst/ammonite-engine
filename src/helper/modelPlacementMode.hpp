@@ -1,7 +1,7 @@
 #ifndef MODELPLACEMENTMODE
 #define MODELPLACEMENTMODE
 
-#include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 
 namespace placement {
   void setPlacementCallbacks();
@@ -11,8 +11,8 @@ namespace placement {
   void updatePlacementPosition();
   void deletePlacedModels();
 
-  void getPlacementColour(ammonite::Vec<float, 3>& dest);
-  void setPlacementColour(const ammonite::Vec<float, 3>& colour);
+  void getPlacementColour(plankton::Vec<float, 3>& dest);
+  void setPlacementColour(const plankton::Vec<float, 3>& colour);
 }
 
 #endif

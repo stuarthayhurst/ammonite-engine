@@ -1,11 +1,12 @@
 #ifndef INTERNALLIGHTING
 #define INTERNALLIGHTING
 
+#include <plankton/plankton.hpp>
+
 extern "C" {
   #include <epoxy/gl.h>
 }
 
-#include "../maths/vector.hpp"
 #include "../utils/id.hpp"
 #include "../visibility.hpp"
 
@@ -17,9 +18,9 @@ namespace AMMONITE_INTERNAL ammonite {
     namespace internal {
       struct LightSource {
         //Position is ignored during rendering when linked to a model
-        ammonite::Vec<float, 3> position = {0.0f, 0.0f, 0.0f};
-        ammonite::Vec<float, 3> diffuse = {1.0f, 1.0f, 1.0f};
-        ammonite::Vec<float, 3> specular = {0.3f, 0.3f, 0.3f};
+        plankton::Vec<float, 3> position = {0.0f, 0.0f, 0.0f};
+        plankton::Vec<float, 3> diffuse = {1.0f, 1.0f, 1.0f};
+        plankton::Vec<float, 3> specular = {0.3f, 0.3f, 0.3f};
         float power = 1.0f;
         AmmoniteId lightId = 0;
         AmmoniteId modelId = 0;

@@ -4,6 +4,7 @@
 #include <utility>
 #include <vector>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 extern "C" {
@@ -17,8 +18,6 @@ extern "C" {
 #include "shaders.hpp"
 #include "../camera/camera.hpp"
 #include "../lighting/lighting.hpp"
-#include "../maths/matrix.hpp"
-#include "../maths/vector.hpp"
 #include "../models/models.hpp"
 #include "../skybox.hpp"
 #include "../splash.hpp"
@@ -61,8 +60,8 @@ namespace ammonite {
       GLuint colourRenderBufferId = 0;
       GLuint colourBufferMultisampleFBO;
 
-      ammonite::Mat<float, 4>* viewMatrixPtr = ammonite::camera::internal::getViewMatrixPtr();
-      ammonite::Mat<float, 4>* projectionMatrixPtr = ammonite::camera::internal::getProjectionMatrixPtr();
+      plankton::Mat<float, 4>* viewMatrixPtr = ammonite::camera::internal::getViewMatrixPtr();
+      plankton::Mat<float, 4>* projectionMatrixPtr = ammonite::camera::internal::getProjectionMatrixPtr();
 
       //Store model data pointers for regular models and light models
       ammonite::models::internal::ModelInfo** modelPtrs = nullptr;
@@ -429,8 +428,8 @@ namespace ammonite {
         }
 
         //Handle pass-specific matrices and uniforms
-        ammonite::Mat<float, 4> mvp = {{0}};
-        ammonite::Mat<float, 4> vp = {{0}};
+        plankton::Mat<float, 4> mvp = {{0}};
+        plankton::Mat<float, 4> vp = {{0}};
         switch (renderMode) {
         case AMMONITE_DEPTH_PASS:
           glUniformMatrix4fv(depthShader.modelMatrixId, 1, GL_FALSE,
@@ -438,8 +437,8 @@ namespace ammonite {
           break;
         case AMMONITE_RENDER_PASS:
           //Calculate model view projection matrix
-          ammonite::multiply(*projectionMatrixPtr, *viewMatrixPtr, vp);
-          ammonite::multiply(vp, drawObjectInfo->positionData.modelMatrix, mvp);
+          plankton::multiply(*projectionMatrixPtr, *viewMatrixPtr, vp);
+          plankton::multiply(vp, drawObjectInfo->positionData.modelMatrix, mvp);
 
           glUniformMatrix4fv(modelShader.matrixId, 1, GL_FALSE, &mvp[0][0]);
           glUniformMatrix4fv(modelShader.modelMatrixId, 1, GL_FALSE,
@@ -449,8 +448,8 @@ namespace ammonite {
           break;
         case AMMONITE_EMISSION_PASS:
           //Calculate model view projection matrix
-          ammonite::multiply(*projectionMatrixPtr, *viewMatrixPtr, vp);
-          ammonite::multiply(vp, drawObjectInfo->positionData.modelMatrix, mvp);
+          plankton::multiply(*projectionMatrixPtr, *viewMatrixPtr, vp);
+          plankton::multiply(vp, drawObjectInfo->positionData.modelMatrix, mvp);
 
           glUniformMatrix4fv(lightShader.lightMatrixId, 1, GL_FALSE, &mvp[0][0]);
           glUniform1ui(lightShader.lightIndexId, drawObjectInfo->lightIndex);
@@ -520,10 +519,10 @@ namespace ammonite {
         //Swap to skybox shader and pass uniforms
         skyboxShader.useShader();
 
-        ammonite::Mat<float, 3> viewMatrixSmall = {{0}};
-        ammonite::Mat<float, 4> viewMatrixCut = {{0}};
-        ammonite::copy(*viewMatrixPtr, viewMatrixSmall);
-        ammonite::copy(viewMatrixSmall, viewMatrixCut);
+        plankton::Mat<float, 3> viewMatrixSmall = {{0}};
+        plankton::Mat<float, 4> viewMatrixCut = {{0}};
+        plankton::copy(*viewMatrixPtr, viewMatrixSmall);
+        plankton::copy(viewMatrixSmall, viewMatrixCut);
 
         glUniformMatrix4fv(skyboxShader.viewMatrixId, 1, GL_FALSE,
                            &viewMatrixCut[0][0]);
@@ -703,8 +702,8 @@ namespace ammonite {
         glBindTextureUnit(2, depthCubeMapId);
 
         //Get ambient light and camera position
-        ammonite::Vec<float, 3> ambientLight = {0};
-        ammonite::Vec<float, 3> cameraPosition = {0};
+        plankton::Vec<float, 3> ambientLight = {0};
+        plankton::Vec<float, 3> cameraPosition = {0};
         ammonite::lighting::properties::getAmbientLight(ambientLight);
         ammonite::camera::getPosition(ammonite::camera::getActiveCamera(), cameraPosition);
 

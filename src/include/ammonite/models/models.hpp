@@ -3,7 +3,8 @@
 
 #include <string>
 
-#include "../maths/vectorTypes.hpp"
+#include <plankton/plankton.hpp>
+
 #include "../utils/id.hpp"
 #include "../enums.hpp"
 #include "../visibility.hpp"
@@ -21,21 +22,21 @@ enum AmmoniteDrawEnum : unsigned char {
 namespace AMMONITE_EXPOSED ammonite {
   namespace models {
     namespace position {
-      void getPosition(AmmoniteId modelId, ammonite::Vec<float, 3>& position);
-      void getScale(AmmoniteId modelId, ammonite::Vec<float, 3>& scale);
-      void getRotation(AmmoniteId modelId, ammonite::Vec<float, 3>& rotation);
+      void getPosition(AmmoniteId modelId, plankton::Vec<float, 3>& position);
+      void getScale(AmmoniteId modelId, plankton::Vec<float, 3>& scale);
+      void getRotation(AmmoniteId modelId, plankton::Vec<float, 3>& rotation);
 
       //Absolute movements
-      void setPosition(AmmoniteId modelId, const ammonite::Vec<float, 3>& position);
-      void setScale(AmmoniteId modelId, const ammonite::Vec<float, 3>& scale);
+      void setPosition(AmmoniteId modelId, const plankton::Vec<float, 3>& position);
+      void setScale(AmmoniteId modelId, const plankton::Vec<float, 3>& scale);
       void setScale(AmmoniteId modelId, float scaleMultiplier);
-      void setRotation(AmmoniteId modelId, const ammonite::Vec<float, 3>& rotation);
+      void setRotation(AmmoniteId modelId, const plankton::Vec<float, 3>& rotation);
 
       //Relative adjustments
-      void translateModel(AmmoniteId modelId, const ammonite::Vec<float, 3>& translation);
-      void scaleModel(AmmoniteId modelId, const ammonite::Vec<float, 3>& scale);
+      void translateModel(AmmoniteId modelId, const plankton::Vec<float, 3>& translation);
+      void scaleModel(AmmoniteId modelId, const plankton::Vec<float, 3>& scale);
       void scaleModel(AmmoniteId modelId, float scaleMultiplier);
-      void rotateModel(AmmoniteId modelId, const ammonite::Vec<float, 3>& rotation);
+      void rotateModel(AmmoniteId modelId, const plankton::Vec<float, 3>& rotation);
     }
 
     /*
@@ -43,9 +44,9 @@ namespace AMMONITE_EXPOSED ammonite {
      - Changes to this structure require changes to VertexCompare
     */
     struct AmmoniteVertex {
-      ammonite::Vec<float, 3> vertex;
-      ammonite::Vec<float, 3> normal;
-      ammonite::Vec<float, 2> texturePoint;
+      plankton::Vec<float, 3> vertex;
+      plankton::Vec<float, 3> normal;
+      plankton::Vec<float, 2> texturePoint;
     };
 
     /*
@@ -57,7 +58,7 @@ namespace AMMONITE_EXPOSED ammonite {
     */
     //NOLINTBEGIN(cppcoreguidelines-avoid-const-or-ref-data-members)
     union AmmoniteMaterialComponent {
-      const ammonite::Vec<float, 3> colour;
+      const plankton::Vec<float, 3> colour;
       struct AmmoniteTextureInfo {
         const std::string* texturePath;
         bool isSrgbTexture = ASSUME_SRGB_TEXTURES;
@@ -102,11 +103,11 @@ namespace AMMONITE_EXPOSED ammonite {
     bool applyMaterial(AmmoniteId modelId, const AmmoniteMaterial& material);
     AmmoniteMaterial createMaterial(const std::string& diffusePath,
                                     const std::string& specularPath);
-    AmmoniteMaterial createMaterial(const ammonite::Vec<float, 3>& diffuseColour,
-                                    const ammonite::Vec<float, 3>& specularColour);
+    AmmoniteMaterial createMaterial(const plankton::Vec<float, 3>& diffuseColour,
+                                    const plankton::Vec<float, 3>& specularColour);
     AmmoniteMaterial createMaterial(const std::string& diffusePath,
-                                    const ammonite::Vec<float, 3>& specularColour);
-    AmmoniteMaterial createMaterial(const ammonite::Vec<float, 3>& diffuseColour,
+                                    const plankton::Vec<float, 3>& specularColour);
+    AmmoniteMaterial createMaterial(const plankton::Vec<float, 3>& diffuseColour,
                                     const std::string& specularPath);
     void deleteMaterial(const AmmoniteMaterial& material);
 

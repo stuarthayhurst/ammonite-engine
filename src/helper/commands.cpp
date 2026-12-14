@@ -7,6 +7,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "commands.hpp"
@@ -144,7 +145,7 @@ namespace {
    - Return true on success, otherwise return false and send a warning
   */
   bool stringToFloatVector(const std::string* const string,
-                           ammonite::Vec<float, 3>& value) {
+                           plankton::Vec<float, 3>& value) {
     bool success = true;
     for (unsigned int i = 0; i < 3; i++) {
       success &= stringToFloat(string[i], &value[i]);
@@ -269,16 +270,16 @@ namespace {
       break;
     case AmbientLightKey:
       {
-        ammonite::Vec<float, 3> lightVec = {0};
+        plankton::Vec<float, 3> lightVec = {0};
         ammonite::lighting::properties::getAmbientLight(lightVec);
-        result = ammonite::formatVector(lightVec);
+        result = plankton::formatVector(lightVec);
         break;
       }
     case PlacementColourKey:
       {
-        ammonite::Vec<float, 3> colourVec = {0};
+        plankton::Vec<float, 3> colourVec = {0};
         placement::getPlacementColour(colourVec);
-        result = ammonite::formatVector(colourVec);
+        result = plankton::formatVector(colourVec);
         break;
       }
     }
@@ -346,9 +347,9 @@ namespace {
       break;
     case AmbientLightKey:
     case PlacementColourKey:
-      valuePtr = new ammonite::Vec<float, 3>;
-      if (!stringToFloatVector(&arguments[2], *((ammonite::Vec<float, 3>*)valuePtr))) {
-        delete [] (ammonite::Vec<float, 3>*)valuePtr;
+      valuePtr = new plankton::Vec<float, 3>;
+      if (!stringToFloatVector(&arguments[2], *((plankton::Vec<float, 3>*)valuePtr))) {
+        delete [] (plankton::Vec<float, 3>*)valuePtr;
         return CONTINUE;
       };
       break;
@@ -390,10 +391,10 @@ namespace {
       ammonite::renderer::settings::setGammaCorrection(*((bool*)valuePtr));
       break;
     case AmbientLightKey:
-      ammonite::lighting::properties::setAmbientLight(*((ammonite::Vec<float, 3>*)valuePtr));
+      ammonite::lighting::properties::setAmbientLight(*((plankton::Vec<float, 3>*)valuePtr));
       break;
     case PlacementColourKey:
-      placement::setPlacementColour(*((ammonite::Vec<float, 3>*)valuePtr));
+      placement::setPlacementColour(*((plankton::Vec<float, 3>*)valuePtr));
       break;
     }
 
@@ -418,7 +419,7 @@ namespace {
       break;
     case AmbientLightKey:
     case PlacementColourKey:
-      delete [] (ammonite::Vec<float, 3>*)valuePtr;
+      delete [] (plankton::Vec<float, 3>*)valuePtr;
       break;
     }
 
@@ -457,16 +458,16 @@ namespace {
       break;
     case PositionKey:
       {
-        ammonite::Vec<float, 3> positionVec = {0};
+        plankton::Vec<float, 3> positionVec = {0};
         ammonite::camera::getPosition(cameraId, positionVec);
-        tangle::utils::normal << ammonite::formatVector(positionVec) << std::endl;
+        tangle::utils::normal << plankton::formatVector(positionVec) << std::endl;
       }
       break;
     case DirectionKey:
       {
-        ammonite::Vec<float, 3> directionVec = {0};
+        plankton::Vec<float, 3> directionVec = {0};
         ammonite::camera::getDirection(cameraId, directionVec);
-        tangle::utils::normal << ammonite::formatVector(directionVec) << std::endl;
+        tangle::utils::normal << plankton::formatVector(directionVec) << std::endl;
       }
       break;
     case HorizontalKey:
@@ -505,7 +506,7 @@ namespace {
 
     //Read the value in
     bool success = true;
-    ammonite::Vec<float, 3> floatVector = {0};
+    plankton::Vec<float, 3> floatVector = {0};
     if (valueArgCount == 1) {
       success = stringToFloat(arguments[3], &floatVector[0]);
     } else {

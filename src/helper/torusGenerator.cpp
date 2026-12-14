@@ -1,6 +1,7 @@
 #include <cmath>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 
 #include "torusGenerator.hpp"
 
@@ -60,35 +61,35 @@ namespace torus {
 
     //Generate the mesh vertices and normals
     for (unsigned int widthNode = 0; widthNode < widthNodes; widthNode++) {
-      const float ringRadians = ((float)widthNode / (float)widthNodes) * ammonite::twoPi<float>;
+      const float ringRadians = ((float)widthNode / (float)widthNodes) * plankton::twoPi<float>;
 
       //Calculate the origin for the current ring
-      ammonite::Vec<float, 3> ringOrigin = {0};
-      ammonite::scale(ammonite::calculateDirection(ringRadians, ringOrigin),
+      plankton::Vec<float, 3> ringOrigin = {0};
+      plankton::scale(plankton::calculateDirection(ringRadians, ringOrigin),
                       ringRadius);
 
       //Calculate the vertices and normals of the current ring
       for (unsigned int heightNode = 0; heightNode < heightNodes; heightNode++) {
-        const float volumeRadians = ((float)heightNode / (float)heightNodes) * ammonite::twoPi<float>;
+        const float volumeRadians = ((float)heightNode / (float)heightNodes) * plankton::twoPi<float>;
         const float localRadius = std::sin(volumeRadians) * volumeDiameter;
 
         //Calculate the vertex position
         const unsigned int skeletonIndex = (widthNode * heightNodes) + heightNode;
-        ammonite::set(meshVertices[skeletonIndex].vertex,
+        plankton::set(meshVertices[skeletonIndex].vertex,
           std::sin(ringRadians) * localRadius,
           std::cos(volumeRadians) / 2,
           std::cos(ringRadians) * localRadius
         );
-        ammonite::scale(meshVertices[skeletonIndex].vertex, volumeDiameter);
-        ammonite::add(meshVertices[skeletonIndex].vertex, ringOrigin);
+        plankton::scale(meshVertices[skeletonIndex].vertex, volumeDiameter);
+        plankton::add(meshVertices[skeletonIndex].vertex, ringOrigin);
 
         //Calculate the normal direction
-        ammonite::normalise(ammonite::sub(meshVertices[skeletonIndex].vertex,
+        plankton::normalise(plankton::sub(meshVertices[skeletonIndex].vertex,
                                           ringOrigin,
                                           meshVertices[skeletonIndex].normal));
 
         //Fill the texture point with blank data
-        ammonite::set(meshVertices[skeletonIndex].texturePoint, 0.0f);
+        plankton::set(meshVertices[skeletonIndex].texturePoint, 0.0f);
       }
     }
 

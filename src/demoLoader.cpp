@@ -7,6 +7,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "helper/argHandler.hpp"
@@ -233,7 +234,7 @@ namespace {
 
   void recordCameraPathNode(AmmoniteId cameraPathId,
                             const ammonite::utils::Timer& pathTimer) {
-    ammonite::Vec<float, 3> cameraPosition = {0};
+    plankton::Vec<float, 3> cameraPosition = {0};
     const AmmoniteId activeCameraId = ammonite::camera::getActiveCamera();
 
     ammonite::camera::getPosition(activeCameraId, cameraPosition);
@@ -337,18 +338,18 @@ int main(int argc, const char* const* argv) noexcept(false) {
 
   //Generate and add the path's nodes
   for (unsigned int i = 0; i < nodeCount; i++) {
-    ammonite::Vec<float, 3> position = {0};
-    ammonite::Vec<float, 3> direction = {0};
+    plankton::Vec<float, 3> position = {0};
+    plankton::Vec<float, 3> direction = {0};
 
     //Calculate the node's coordinates
     const double progress = (double)i / (double)(nodeCount - 1);
-    const float angle = (float)progress * ammonite::twoPi<float>;
+    const float angle = (float)progress * plankton::twoPi<float>;
     position[0] = pathRadius * std::sin(angle);
     position[1] = pathHeight;
     position[2] = pathRadius * std::cos(angle);
 
     //Look towards the origin
-    ammonite::normalise(ammonite::negate(position, direction));
+    plankton::normalise(plankton::negate(position, direction));
 
     const double time = progress * pathDuration;
     ammonite::camera::path::addPathNode(pathId, position, direction, time);

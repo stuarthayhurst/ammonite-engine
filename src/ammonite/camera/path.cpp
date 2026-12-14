@@ -5,13 +5,12 @@
 #include <unordered_set>
 #include <vector>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "camera.hpp"
 
 #include "../engine.hpp"
-#include "../maths/angle.hpp"
-#include "../maths/vector.hpp"
 #include "../utils/debug.hpp"
 #include "../utils/id.hpp"
 
@@ -19,7 +18,7 @@ namespace ammonite {
   namespace camera {
     namespace {
       struct PathNode {
-        ammonite::Vec<float, 3> position;
+        plankton::Vec<float, 3> position;
         double horizontalAngle;
         double verticalAngle;
         double time;
@@ -340,19 +339,19 @@ namespace ammonite {
         }
 
         //Find vector between the nodes
-        ammonite::Vec<float, 3> nodePositionDelta;
-        ammonite::sub(nextNode.position, currentNode.position, nodePositionDelta);
+        plankton::Vec<float, 3> nodePositionDelta;
+        plankton::sub(nextNode.position, currentNode.position, nodePositionDelta);
 
         //Find position between the nodes along the vector
-        ammonite::Vec<float, 3> newPosition;
-        ammonite::scale(nodePositionDelta, (float)nodeProgress, newPosition);
-        ammonite::add(newPosition, currentNode.position);
+        plankton::Vec<float, 3> newPosition;
+        plankton::scale(nodePositionDelta, (float)nodeProgress, newPosition);
+        plankton::add(newPosition, currentNode.position);
 
         //Find smallest delta between node angles
         const double horizontalDelta =
-          ammonite::smallestAngleDelta(nextNode.horizontalAngle, currentNode.horizontalAngle);
+          plankton::smallestAngleDelta(nextNode.horizontalAngle, currentNode.horizontalAngle);
         const double verticalDelta =
-          ammonite::smallestAngleDelta(nextNode.verticalAngle, currentNode.verticalAngle);
+          plankton::smallestAngleDelta(nextNode.verticalAngle, currentNode.verticalAngle);
 
         //Apply the deltas
         const double newHorizontal = currentNode.horizontalAngle + (horizontalDelta * nodeProgress);
@@ -419,7 +418,7 @@ namespace ammonite {
          - Since 0 is a valid index, use getPathNodeCount() to confirm
       */
       unsigned int addPathNode(AmmoniteId pathId,
-                               const ammonite::Vec<float, 3>& position,
+                               const plankton::Vec<float, 3>& position,
                                double horizontal, double vertical,
                                double time) {
         if (!pathTrackerMap.contains(pathId)) {
@@ -439,11 +438,11 @@ namespace ammonite {
 
       //Same as the angle version of addPathNode(), using a vector instead
       unsigned int addPathNode(AmmoniteId pathId,
-                               const ammonite::Vec<float, 3>& position,
-                               const ammonite::Vec<float, 3>& direction,
+                               const plankton::Vec<float, 3>& position,
+                               const plankton::Vec<float, 3>& direction,
                                double time) {
-        const double horizontal = ammonite::calculateHorizontalAngle(direction);
-        const double vertical = ammonite::calculateVerticalAngle(direction);
+        const double horizontal = plankton::calculateHorizontalAngle(direction);
+        const double vertical = plankton::calculateVerticalAngle(direction);
         return addPathNode(pathId, position, horizontal, vertical, time);
       }
 

@@ -8,8 +8,8 @@ URL: https://github.com/stuarthayhurst/ammonite-engine
 Version: 0.0.1
 License: MIT
 Maintainer: Stuart Hayhurst (https://github.com/stuarthayhurst/ammonite-engine)
-Requires: glm
-Requires.private: glm glfw3 epoxy stb assimp tangle
+Requires: plankton
+Requires.private: plankton glfw3 epoxy stb assimp tangle
 Cflags: -I${ammoniteincludedir}
 Libs: -L${ammonitelibdir} -lammonite -lm
 Libs.private: -lm -latomic

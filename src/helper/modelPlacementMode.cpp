@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "modelPlacementMode.hpp"
@@ -19,7 +20,7 @@ namespace placement {
     AmmoniteId placementModeKeybindId;
     std::vector<AmmoniteId> placedModelIds;
 
-    ammonite::Vec<float, 3> modelColour = {0.1f, 1.0f, 0.1f};
+    plankton::Vec<float, 3> modelColour = {0.1f, 1.0f, 0.1f};
   }
 
   namespace {
@@ -77,7 +78,7 @@ namespace placement {
             resetPlacementDistance();
           } else {
             ammonite::camera::setFieldOfView(ammonite::camera::getActiveCamera(),
-                                             ammonite::pi<float> / 4.0f);
+                                             plankton::pi<float> / 4.0f);
           }
         }
       }
@@ -167,20 +168,20 @@ namespace placement {
 
     //Fetch camera data
     const AmmoniteId activeCameraId = ammonite::camera::getActiveCamera();
-    ammonite::Vec<float, 3> cameraPosition = {0};
-    ammonite::Vec<float, 3> cameraDirection = {0};
+    plankton::Vec<float, 3> cameraPosition = {0};
+    plankton::Vec<float, 3> cameraDirection = {0};
     ammonite::camera::getPosition(activeCameraId, cameraPosition);
     ammonite::camera::getDirection(activeCameraId, cameraDirection);
     const double horiz = ammonite::camera::getHorizontal(activeCameraId);
     const double vert = ammonite::camera::getVertical(activeCameraId);
 
     //Calculate position
-    ammonite::Vec<float, 3> modelPosition = {0};
-    ammonite::scale(cameraDirection, modelDistance, modelPosition);
-    ammonite::add(modelPosition, cameraPosition);
+    plankton::Vec<float, 3> modelPosition = {0};
+    plankton::scale(cameraDirection, modelDistance, modelPosition);
+    plankton::add(modelPosition, cameraPosition);
 
     //Place the model
-    const ammonite::Vec<float, 3> modelRotation = {-(float)vert, (float)horiz, 0.0f};
+    const plankton::Vec<float, 3> modelRotation = {-(float)vert, (float)horiz, 0.0f};
     ammonite::models::position::setRotation(placementModelId, modelRotation);
     ammonite::models::position::setScale(placementModelId, 0.25f);
     ammonite::models::position::setPosition(placementModelId, modelPosition);
@@ -192,11 +193,11 @@ namespace placement {
     }
   }
 
-  void getPlacementColour(ammonite::Vec<float, 3>& dest) {
-    ammonite::copy(modelColour, dest);
+  void getPlacementColour(plankton::Vec<float, 3>& dest) {
+    plankton::copy(modelColour, dest);
   }
 
-  void setPlacementColour(const ammonite::Vec<float, 3>& colour) {
-    ammonite::copy(colour, modelColour);
+  void setPlacementColour(const plankton::Vec<float, 3>& colour) {
+    plankton::copy(colour, modelColour);
   }
 }

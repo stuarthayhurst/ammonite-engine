@@ -1,14 +1,12 @@
 #include <iostream>
 #include <unordered_map>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "camera.hpp"
 
 #include "../graphics/renderer.hpp"
-#include "../maths/angle.hpp"
-#include "../maths/matrix.hpp"
-#include "../maths/vector.hpp"
 #include "../utils/debug.hpp"
 #include "../utils/id.hpp"
 #include "../window/window.hpp"
@@ -17,16 +15,16 @@ namespace ammonite {
   namespace camera {
     namespace {
       struct Camera {
-        ammonite::Vec<float, 3> position = {0};
-        double horizontalAngle = ammonite::pi<double>;
+        plankton::Vec<float, 3> position = {0};
+        double horizontalAngle = plankton::pi<double>;
         double verticalAngle = 0.0f;
-        float fov = ammonite::pi<float> / 4.0f;
+        float fov = plankton::pi<float> / 4.0f;
         AmmoniteId linkedCameraPathId = 0;
       } defaultCamera;
 
       //View and projection matrices
-      ammonite::Mat<float, 4> viewMatrix = {{0}};
-      ammonite::Mat<float, 4> projectionMatrix = {{0}};
+      plankton::Mat<float, 4> viewMatrix = {{0}};
+      plankton::Mat<float, 4> projectionMatrix = {{0}};
 
       //Create map to track cameras, with default camera
       AmmoniteId lastCameraId = 1;
@@ -36,11 +34,11 @@ namespace ammonite {
 
     //Pointer and update methods exposed internally
     namespace internal {
-      ammonite::Mat<float, 4>* getViewMatrixPtr() {
+      plankton::Mat<float, 4>* getViewMatrixPtr() {
         return &viewMatrix;
       }
 
-      ammonite::Mat<float, 4>* getProjectionMatrixPtr() {
+      plankton::Mat<float, 4>* getProjectionMatrixPtr() {
         return &projectionMatrix;
       }
 
@@ -55,29 +53,29 @@ namespace ammonite {
         camera::path::internal::ensureCameraUpdatedForPath(activeCamera.linkedCameraPathId);
 
         //Calculate the direction vector
-        ammonite::Vec<float, 3> direction = {0};
-        ammonite::calculateDirection((float)activeCamera.horizontalAngle,
+        plankton::Vec<float, 3> direction = {0};
+        plankton::calculateDirection((float)activeCamera.horizontalAngle,
                                      (float)activeCamera.verticalAngle, direction);
 
         //Right vector, relative to the camera
-        ammonite::Vec<float, 3> right = {0};
-        const float angleRight = (float)activeCamera.horizontalAngle - ammonite::halfPi<float>;
-        ammonite::calculateDirection(angleRight, right);
+        plankton::Vec<float, 3> right = {0};
+        const float angleRight = (float)activeCamera.horizontalAngle - plankton::halfPi<float>;
+        plankton::calculateDirection(angleRight, right);
 
         //Up vector, relative to the camera
-        ammonite::Vec<float, 3> up = {0};
-        ammonite::cross(right, direction, up);
+        plankton::Vec<float, 3> up = {0};
+        plankton::cross(right, direction, up);
 
         //Calculate the projection matrix from FoV, aspect ratio and display range
         const float aspectRatio = ammonite::window::internal::getGraphicsAspectRatio();
         const float renderFarPlane = ammonite::renderer::settings::getRenderFarPlane();
-        ammonite::perspective(activeCamera.fov, aspectRatio, 0.1f,
+        plankton::perspective(activeCamera.fov, aspectRatio, 0.1f,
                               renderFarPlane, projectionMatrix);
 
         //Calculate view matrix from position, where it's looking, and relative up
-        ammonite::Vec<float, 3> cameraTarget = {0};
-        ammonite::add(activeCamera.position, direction, cameraTarget);
-        ammonite::lookAt(activeCamera.position, cameraTarget, up, viewMatrix);
+        plankton::Vec<float, 3> cameraTarget = {0};
+        plankton::add(activeCamera.position, direction, cameraTarget);
+        plankton::lookAt(activeCamera.position, cameraTarget, up, viewMatrix);
       }
 
       //Update the stored link for cameraId, optionally unlink the existing path
@@ -164,25 +162,25 @@ namespace ammonite {
     }
 
     //Get position
-    void getPosition(AmmoniteId cameraId, ammonite::Vec<float, 3>& position) {
+    void getPosition(AmmoniteId cameraId, plankton::Vec<float, 3>& position) {
       if (!cameraTrackerMap.contains(cameraId)) {
         tangle::utils::warning << "Couldn't find camera with ID '" << cameraId << "'" << std::endl;
-        ammonite::set(position, 0.0f);
+        plankton::set(position, 0.0f);
         return;
       }
 
-      ammonite::copy(cameraTrackerMap[cameraId].position, position);
+      plankton::copy(cameraTrackerMap[cameraId].position, position);
     }
 
-    void getDirection(AmmoniteId cameraId, ammonite::Vec<float, 3>& direction) {
+    void getDirection(AmmoniteId cameraId, plankton::Vec<float, 3>& direction) {
       if (!cameraTrackerMap.contains(cameraId)) {
         tangle::utils::warning << "Couldn't find camera with ID '" << cameraId << "'" << std::endl;
-        ammonite::set(direction, 0.0f);
+        plankton::set(direction, 0.0f);
         return;
       }
 
       const Camera& activeCamera = cameraTrackerMap[cameraId];
-      ammonite::calculateDirection((float)activeCamera.horizontalAngle,
+      plankton::calculateDirection((float)activeCamera.horizontalAngle,
                                    (float)activeCamera.verticalAngle, direction);
     }
 
@@ -211,14 +209,14 @@ namespace ammonite {
     float getFieldOfView(AmmoniteId cameraId) {
       if (!cameraTrackerMap.contains(cameraId)) {
         tangle::utils::warning << "Couldn't find camera with ID '" << cameraId << "'" << std::endl;
-        return ammonite::pi<float> / 4.0f;
+        return plankton::pi<float> / 4.0f;
       }
 
       return cameraTrackerMap[cameraId].fov;
     }
 
     //Set position
-    void setPosition(AmmoniteId cameraId, const ammonite::Vec<float, 3>& position) {
+    void setPosition(AmmoniteId cameraId, const plankton::Vec<float, 3>& position) {
       //Check the camera exists
       if (!cameraTrackerMap.contains(cameraId)) {
         tangle::utils::warning << "Couldn't find camera with ID '" << cameraId << "'" << std::endl;
@@ -226,11 +224,11 @@ namespace ammonite {
       }
 
       //Find the target camera and update position
-      ammonite::copy(position, cameraTrackerMap[cameraId].position);
+      plankton::copy(position, cameraTrackerMap[cameraId].position);
     }
 
     //Set direction
-    void setDirection(AmmoniteId cameraId, const ammonite::Vec<float, 3>& direction) {
+    void setDirection(AmmoniteId cameraId, const plankton::Vec<float, 3>& direction) {
       //Check the camera exists
       if (!cameraTrackerMap.contains(cameraId)) {
         tangle::utils::warning << "Couldn't find camera with ID '" << cameraId << "'" << std::endl;
@@ -239,8 +237,8 @@ namespace ammonite {
 
       //Find the target camera and update direction
       Camera& activeCamera = cameraTrackerMap[cameraId];
-      activeCamera.horizontalAngle = ammonite::calculateHorizontalAngle(direction);
-      activeCamera.verticalAngle = ammonite::calculateVerticalAngle(direction);
+      activeCamera.horizontalAngle = plankton::calculateHorizontalAngle(direction);
+      activeCamera.verticalAngle = plankton::calculateVerticalAngle(direction);
     }
 
     //Set camera direction via angle pair (radians)

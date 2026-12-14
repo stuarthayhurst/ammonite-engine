@@ -1,7 +1,8 @@
 #ifndef AMMONITESPLASH
 #define AMMONITESPLASH
 
-#include "maths/vectorTypes.hpp"
+#include <plankton/plankton.hpp>
+
 #include "utils/id.hpp"
 #include "visibility.hpp"
 
@@ -16,9 +17,9 @@ namespace AMMONITE_EXPOSED ammonite {
     void setSplashScreenGeometry(AmmoniteId targetScreenId, float width,
                                  float height, float heightOffset);
     void setSplashScreenColours(AmmoniteId targetScreenId,
-                                const ammonite::Vec<float, 3>& backgroundColour,
-                                const ammonite::Vec<float, 3>& trackColour,
-                                const ammonite::Vec<float, 3>& progressColour);
+                                const plankton::Vec<float, 3>& backgroundColour,
+                                const plankton::Vec<float, 3>& trackColour,
+                                const plankton::Vec<float, 3>& progressColour);
   }
 }
 

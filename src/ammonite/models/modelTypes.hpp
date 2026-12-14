@@ -5,12 +5,12 @@
 #include <unordered_set>
 #include <vector>
 
+#include <plankton/plankton.hpp>
+
 extern "C" {
   #include <epoxy/gl.h>
 }
 
-#include "../maths/matrix.hpp"
-#include "../maths/quaternion.hpp"
 #include "../utils/id.hpp"
 #include "../visibility.hpp"
 
@@ -68,12 +68,12 @@ namespace AMMONITE_INTERNAL ammonite {
 
       //Store rotation, scale and position information for an instance of a model
       struct PositionData {
-        ammonite::Mat<float, 4> modelMatrix = {{0}};
-        ammonite::Mat<float, 3> normalMatrix = {{0}};
-        ammonite::Mat<float, 4> translationMatrix = {{0}};
-        ammonite::Mat<float, 4> scaleMatrix = {{0}};
-        ammonite::Mat<float, 4> rotationMatrix = {{0}};
-        ammonite::Quat<float> rotationQuat = {{0}};
+        plankton::Mat<float, 4> modelMatrix = {{0}};
+        plankton::Mat<float, 3> normalMatrix = {{0}};
+        plankton::Mat<float, 4> translationMatrix = {{0}};
+        plankton::Mat<float, 4> scaleMatrix = {{0}};
+        plankton::Mat<float, 4> rotationMatrix = {{0}};
+        plankton::Quat<float> rotationQuat = {{0}};
       };
 
       /*

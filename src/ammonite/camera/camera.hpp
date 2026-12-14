@@ -1,7 +1,8 @@
 #ifndef INTERNALCAMERA
 #define INTERNALCAMERA
 
-#include "../maths/matrix.hpp"
+#include <plankton/plankton.hpp>
+
 #include "../utils/id.hpp"
 #include "../visibility.hpp"
 
@@ -11,8 +12,8 @@
 namespace AMMONITE_INTERNAL ammonite {
   namespace camera {
     namespace internal {
-      ammonite::Mat<float, 4>* getViewMatrixPtr();
-      ammonite::Mat<float, 4>* getProjectionMatrixPtr();
+      plankton::Mat<float, 4>* getViewMatrixPtr();
+      plankton::Mat<float, 4>* getProjectionMatrixPtr();
       void updateMatrices();
 
       bool setLinkedPath(AmmoniteId cameraId, AmmoniteId pathId,

@@ -3,12 +3,13 @@
 
 #include <string>
 
+#include <plankton/plankton.hpp>
+
 extern "C" {
   #include <epoxy/gl.h>
 }
 
 #include "../visibility.hpp"
-#include "../maths/vector.hpp"
 
 namespace AMMONITE_INTERNAL ammonite {
   namespace textures {
@@ -18,8 +19,8 @@ namespace AMMONITE_INTERNAL ammonite {
                            GLenum textureFormat, GLint textureLevels);
       GLuint loadTexture(const std::string& texturePath, bool flipTexture, bool srgbTexture);
 
-      GLuint loadSolidTexture(const ammonite::Vec<float, 3>& colour);
-      GLuint loadSolidTexture(const ammonite::Vec<float, 4>& colour);
+      GLuint loadSolidTexture(const plankton::Vec<float, 3>& colour);
+      GLuint loadSolidTexture(const plankton::Vec<float, 4>& colour);
 
       void copyTexture(GLuint textureId);
       void deleteTexture(GLuint textureId);
@@ -34,8 +35,8 @@ namespace AMMONITE_INTERNAL ammonite {
 
       void calculateTextureKey(const std::string& texturePath, bool flipTexture,
                                bool srgbTexture, std::string* textureKey);
-      void calculateTextureKey(const ammonite::Vec<float, 3>& colour, std::string* textureKey);
-      void calculateTextureKey(const ammonite::Vec<float, 4>& colour, std::string* textureKey);
+      void calculateTextureKey(const plankton::Vec<float, 3>& colour, std::string* textureKey);
+      void calculateTextureKey(const plankton::Vec<float, 4>& colour, std::string* textureKey);
       bool checkTextureKey(const std::string& textureKey);
       GLuint acquireTextureKeyId(const std::string& textureKey);
       GLuint reserveTextureKey(const std::string& textureKey);

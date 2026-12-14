@@ -2,6 +2,7 @@
 #include <iterator>
 #include <unordered_map>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 extern "C" {
@@ -12,9 +13,6 @@ extern "C" {
 
 #include "../graphics/buffers.hpp"
 #include "../graphics/renderer.hpp"
-#include "../maths/angle.hpp"
-#include "../maths/matrix.hpp"
-#include "../maths/vector.hpp"
 #include "../models/models.hpp"
 #include "../utils/debug.hpp"
 #include "../utils/id.hpp"
@@ -29,14 +27,14 @@ namespace ammonite {
       AmmoniteId lastLightId = 0;
 
       //Data structures to match light sources in the shader
-      using ShaderLightSource = ammonite::Vec<float, 4>[3];
-      using ShaderShadowTransform = ammonite::Mat<float, 4>[6];
+      using ShaderLightSource = plankton::Vec<float, 4>[3];
+      using ShaderShadowTransform = plankton::Mat<float, 4>[6];
       ShaderLightSource* shaderLightData = nullptr;
       ShaderShadowTransform* shaderShadowData = nullptr;
     }
 
     namespace {
-      void packLight(unsigned int index, const ammonite::Mat<float, 4>& shadowProj) {
+      void packLight(unsigned int index, const plankton::Mat<float, 4>& shadowProj) {
         //Repacking light sources
         auto lightIt = lightTrackerMap.begin();
         std::advance(lightIt, index);
@@ -54,17 +52,17 @@ namespace ammonite {
         }
 
         //Repack lighting information
-        ammonite::set(shaderLightData[index][0], lightSource->position, 0.0f);
-        ammonite::set(shaderLightData[index][1], lightSource->diffuse, 0.0f);
-        ammonite::set(shaderLightData[index][2], lightSource->specular, lightSource->power);
+        plankton::set(shaderLightData[index][0], lightSource->position, 0.0f);
+        plankton::set(shaderLightData[index][1], lightSource->diffuse, 0.0f);
+        plankton::set(shaderLightData[index][2], lightSource->specular, lightSource->power);
 
-        const ammonite::Vec<float, 3> targetVectors[6] = {
+        const plankton::Vec<float, 3> targetVectors[6] = {
           {1.0f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f},
           {0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f},
           {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}
         };
 
-        const ammonite::Vec<float, 3> upVectors[6] = {
+        const plankton::Vec<float, 3> upVectors[6] = {
           {0.0f, -1.0f, 0.0f}, {0.0f, -1.0f, 0.0f},
           {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f},
           {0.0f, -1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}
@@ -72,12 +70,12 @@ namespace ammonite {
 
         //Calculate shadow transform matrices
         for (int matIndex = 0; matIndex < 6; matIndex++) {
-          ammonite::Vec<float, 3> targetPosition = {0};
-          ammonite::add(lightSource->position, targetVectors[matIndex], targetPosition);
+          plankton::Vec<float, 3> targetPosition = {0};
+          plankton::add(lightSource->position, targetVectors[matIndex], targetPosition);
 
-          ammonite::Mat<float, 4> transformMat = {{0}};
-          ammonite::lookAt(lightSource->position, targetPosition, upVectors[matIndex], transformMat);
-          ammonite::multiply(shadowProj, transformMat, shaderShadowData[lightSource->lightIndex][matIndex]);
+          plankton::Mat<float, 4> transformMat = {{0}};
+          plankton::lookAt(lightSource->position, targetPosition, upVectors[matIndex], transformMat);
+          plankton::multiply(shadowProj, transformMat, shaderShadowData[lightSource->lightIndex][matIndex]);
         }
       }
 
@@ -151,9 +149,9 @@ namespace ammonite {
           return;
         }
 
-        ammonite::Mat<float, 4> shadowProj = {{0}};
+        plankton::Mat<float, 4> shadowProj = {{0}};
         const float shadowFarPlane = renderer::settings::getShadowFarPlane();
-        ammonite::perspective(ammonite::radians(90.0f), 1.0f, 0.0f, shadowFarPlane, shadowProj);
+        plankton::perspective(plankton::radians(90.0f), 1.0f, 0.0f, shadowFarPlane, shadowProj);
 
         //Resize CPU buffers if the size has changed
         const bool resizeBuffers = (prevLightCount != lightCount);

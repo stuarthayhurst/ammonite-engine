@@ -5,6 +5,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "object-field.hpp"
@@ -34,10 +35,10 @@ namespace objectFieldDemo {
     LightData* lightData = nullptr;
     unsigned int lightCount;
 
-    const ammonite::Vec<float, 3> cameraPosition = {10.0f, 17.0f, 17.0f};
-    const ammonite::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
-    const ammonite::Vec<float, 3> floorPosition = {0.0f, -1.0f, 0.0f};
-    const ammonite::Vec<float, 3> floorScale = {10.0f, 0.1f, 10.0f};
+    const plankton::Vec<float, 3> cameraPosition = {10.0f, 17.0f, 17.0f};
+    const plankton::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
+    const plankton::Vec<float, 3> floorPosition = {0.0f, -1.0f, 0.0f};
+    const plankton::Vec<float, 3> floorScale = {10.0f, 0.1f, 10.0f};
 
     //General orbit config / data
     const float transferProbability = 0.5f;
@@ -54,20 +55,20 @@ namespace objectFieldDemo {
 
   //Non-orbit internal functions
   namespace {
-    void genRandomPosData(ammonite::Vec<float, 3>* const objectData,
+    void genRandomPosData(plankton::Vec<float, 3>* const objectData,
                           unsigned int objectCount) {
       for (unsigned int i = 0; i < objectCount; i++) {
         //Position;
-        ammonite::set(objectData[(i * 3) + 0],
-                      ammonite::utils::random<float>(-10.0f, 10.0f),
-                      ammonite::utils::random<float>(-2.0f, 1.0f),
-                      ammonite::utils::random<float>(-10.0f, 10.0f));
+        plankton::set(objectData[(i * 3) + 0],
+                      plankton::utils::random<float>(-10.0f, 10.0f),
+                      plankton::utils::random<float>(-2.0f, 1.0f),
+                      plankton::utils::random<float>(-10.0f, 10.0f));
 
         //Rotation
-        ammonite::utils::random(objectData[(i * 3) + 1], ammonite::twoPi<float>);
+        plankton::utils::random(objectData[(i * 3) + 1], plankton::twoPi<float>);
 
         //Scale
-        ammonite::set(objectData[(i * 3) + 2], ammonite::utils::random(1.2f));
+        plankton::set(objectData[(i * 3) + 2], plankton::utils::random(1.2f));
       }
     }
 
@@ -75,7 +76,7 @@ namespace objectFieldDemo {
       //Hold data for randomised cube positions
       const unsigned int offset = lightCount + 1;
       const unsigned int cubeCount = loadedModelIds.size() - offset;
-      ammonite::Vec<float, 3>* const cubeData = new ammonite::Vec<float, 3>[(std::size_t)cubeCount * 3];
+      plankton::Vec<float, 3>* const cubeData = new plankton::Vec<float, 3>[(std::size_t)cubeCount * 3];
 
       //Generate random position, rotation and scales, skip first item
       genRandomPosData(cubeData, cubeCount);
@@ -102,10 +103,10 @@ namespace objectFieldDemo {
       const double horiz = ammonite::camera::getHorizontal(activeCameraId);
       const double vert = ammonite::camera::getVertical(activeCameraId);
 
-      ammonite::Vec<float, 3> cubePosition = {0};
+      plankton::Vec<float, 3> cubePosition = {0};
       ammonite::camera::getPosition(activeCameraId, cubePosition);
 
-      const ammonite::Vec<float, 3> cubeRotation = {-(float)vert, (float)horiz, 0.0f};
+      const plankton::Vec<float, 3> cubeRotation = {-(float)vert, (float)horiz, 0.0f};
       ammonite::models::position::setRotation(modelId, cubeRotation);
       ammonite::models::position::setScale(modelId, 0.25f);
       ammonite::models::position::setPosition(modelId, cubePosition);
@@ -118,24 +119,24 @@ namespace objectFieldDemo {
   namespace {
     //Return true if 2 angles are within threshold radians of each other
     constexpr bool isWithinThreshold(float angleA, float angleB, float threshold) {
-      const float delta = ammonite::smallestAngleDelta(angleA, angleB);
+      const float delta = plankton::smallestAngleDelta(angleA, angleB);
       return (std::abs(delta) <= threshold);
     }
 
     //Return the position of an orbit's centre, so that each orbit in a shape meets the next
     constexpr void calculateOrbitPosition(unsigned int orbitCount, unsigned int orbitIndex,
-                                          float radius, ammonite::Vec<float, 2>& dest) {
-      const float nucleusAngle = (ammonite::twoPi<float> * (float)orbitIndex) / (float)orbitCount;
+                                          float radius, plankton::Vec<float, 2>& dest) {
+      const float nucleusAngle = (plankton::twoPi<float> * (float)orbitIndex) / (float)orbitCount;
 
       //Correct for overlapping orbits
-      const float indexOffsetAngle = ammonite::halfPi<float> - (ammonite::pi<float> / (float)orbitCount);
-      const float opp = ammonite::pi<float> - (2.0f * indexOffsetAngle);
+      const float indexOffsetAngle = plankton::halfPi<float> - (plankton::pi<float> / (float)orbitCount);
+      const float opp = plankton::pi<float> - (2.0f * indexOffsetAngle);
       const float nucleusDistance = radius * 2.0f * std::sin(indexOffsetAngle) / std::sin(opp);
 
-      const ammonite::Vec<float, 2> nucleusDirection = {
+      const plankton::Vec<float, 2> nucleusDirection = {
         std::sin(nucleusAngle), std::cos(nucleusAngle)
       };
-      ammonite::scale(nucleusDirection, nucleusDistance, dest);
+      plankton::scale(nucleusDirection, nucleusDistance, dest);
     }
 
     /*
@@ -144,8 +145,8 @@ namespace objectFieldDemo {
        - The second index has the angle to the next index
     */
     float* calculateSwapAngles(unsigned int orbitCount) {
-      const float down = ammonite::halfPi<float>;
-      const float indexOffsetAngle = ammonite::halfPi<float> - (ammonite::pi<float> / (float)orbitCount);
+      const float down = plankton::halfPi<float>;
+      const float indexOffsetAngle = plankton::halfPi<float> - (plankton::pi<float> / (float)orbitCount);
 
       float* const swapAngles = new float[(std::size_t)orbitCount * 2];
       for (unsigned int orbit = 0; orbit < orbitCount; orbit++) {
@@ -157,11 +158,11 @@ namespace objectFieldDemo {
           swapAngles[writeIndex] = down - (indexOffsetAngle * (float)sign);
 
           //Rotate the angle to match index position
-          swapAngles[writeIndex] += ((float)orbit / (float)orbitCount) * ammonite::twoPi<float>;
-          if (swapAngles[writeIndex] >= ammonite::twoPi<float>) {
-            swapAngles[writeIndex] -= ammonite::twoPi<float>;
+          swapAngles[writeIndex] += ((float)orbit / (float)orbitCount) * plankton::twoPi<float>;
+          if (swapAngles[writeIndex] >= plankton::twoPi<float>) {
+            swapAngles[writeIndex] -= plankton::twoPi<float>;
           } else if (swapAngles[writeIndex] <= 0.0f) {
-            swapAngles[writeIndex] += ammonite::twoPi<float>;
+            swapAngles[writeIndex] += plankton::twoPi<float>;
           }
 
           writeIndex++;
@@ -217,10 +218,10 @@ namespace objectFieldDemo {
 
   bool preEngineInit() {
     //Pick number of orbits
-    totalOrbits = ammonite::utils::random<unsigned int>(3, 8);
+    totalOrbits = plankton::utils::random<unsigned int>(3, 8);
 
     //Pick number of lights
-    lightCount = ammonite::utils::random<unsigned int>(2, totalOrbits);
+    lightCount = plankton::utils::random<unsigned int>(2, totalOrbits);
 
     //Allocate and set light data
     lightData = new LightData[lightCount];
@@ -248,7 +249,7 @@ namespace objectFieldDemo {
     const AmmoniteId screenId = ammonite::splash::getActiveSplashScreenId();
 
     //Generate random positions, orientations and sizes, skipping first item
-    ammonite::Vec<float, 3> cubeData[cubeCount][3];
+    plankton::Vec<float, 3> cubeData[cubeCount][3];
     genRandomPosData(&cubeData[0][0], cubeCount);
 
     //Load models from a set of objects
@@ -338,7 +339,7 @@ namespace objectFieldDemo {
     //Set the camera position
     const AmmoniteId cameraId = ammonite::camera::getActiveCamera();
     ammonite::camera::setPosition(cameraId, cameraPosition);
-    ammonite::camera::setAngle(cameraId, 4.75f * ammonite::pi<float> / 4.0f, -0.7f);
+    ammonite::camera::setAngle(cameraId, 4.75f * plankton::pi<float> / 4.0f, -0.7f);
 
     return true;
   }
@@ -353,7 +354,7 @@ namespace objectFieldDemo {
 
     //Handle orbits
     for (unsigned int i = 0; i < lightCount; i++) {
-      ammonite::Vec<float, 2> lightOrbitPosition = {0};
+      plankton::Vec<float, 2> lightOrbitPosition = {0};
       calculateOrbitPosition(totalOrbits, lightData[i].orbitIndex,
                              lightData[i].orbitRadius, lightOrbitPosition);
 
@@ -364,7 +365,7 @@ namespace objectFieldDemo {
       }
 
       //Decide where the light source's angle, in radians
-      const float targetAngle = (orbitTime / lightData[i].orbitPeriod) * ammonite::twoPi<float>;
+      const float targetAngle = (orbitTime / lightData[i].orbitPeriod) * plankton::twoPi<float>;
 
       //Decide if the light is within the region to swap orbits
       unsigned int swapTarget = 0;
@@ -387,15 +388,15 @@ namespace objectFieldDemo {
           lightData[i].lastWindowState = true;
 
           //Randomly decide whether or not to change orbits
-          if (ammonite::utils::randomBool(transferProbability)) {
+          if (plankton::utils::randomBool(transferProbability)) {
             //Set timer for new angle
             float newAngle = orbitSwapAngles[swapTarget][1 - swapDirection];
             if (!lightData[i].isOrbitClockwise) {
-              newAngle = ammonite::twoPi<float> - newAngle;
+              newAngle = plankton::twoPi<float> - newAngle;
             }
 
             //Update the time to match the angle
-            lightData[i].currentTime = (newAngle / ammonite::twoPi<float>) * lightData[i].orbitPeriod;
+            lightData[i].currentTime = (newAngle / plankton::twoPi<float>) * lightData[i].orbitPeriod;
 
             //Set new orbit and flip direction
             lightData[i].orbitIndex = swapTarget;
@@ -411,7 +412,7 @@ namespace objectFieldDemo {
         lightOrbitPosition[0];
       const float lightPositionY = (-lightData[i].orbitRadius * std::sin(targetAngle)) + \
         lightOrbitPosition[1];
-      const ammonite::Vec<float, 3> lightPosition = {lightPositionX, 5.0f, lightPositionY};
+      const plankton::Vec<float, 3> lightPosition = {lightPositionX, 5.0f, lightPositionY};
       ammonite::models::position::setPosition(lightData[i].linkedModelId, lightPosition);
     }
 

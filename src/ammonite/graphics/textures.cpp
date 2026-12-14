@@ -6,6 +6,7 @@
 #include <string>
 #include <unordered_map>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 extern "C" {
@@ -16,7 +17,6 @@ extern "C" {
 
 #include "textures.hpp"
 
-#include "../maths/vector.hpp"
 #include "../utils/debug.hpp"
 
 namespace ammonite {
@@ -116,7 +116,7 @@ namespace ammonite {
 
       namespace {
         template <unsigned int components>
-        void calculateTextureKeyTemplate(const ammonite::Vec<float, components>& colour,
+        void calculateTextureKeyTemplate(const plankton::Vec<float, components>& colour,
                                          std::string* const stringPtr) {
           //Only set the colour component
           const unsigned int colourLength = sizeof(float) * components;
@@ -126,13 +126,13 @@ namespace ammonite {
       }
 
       //Calculate the cache key to use for a 3-component colour
-      void calculateTextureKey(const ammonite::Vec<float, 3>& colour,
+      void calculateTextureKey(const plankton::Vec<float, 3>& colour,
                                std::string* const textureKey) {
         calculateTextureKeyTemplate(colour, textureKey);
       }
 
       //Calculate the cache key to use for a 4-component colour
-      void calculateTextureKey(const ammonite::Vec<float, 4>& colour,
+      void calculateTextureKey(const plankton::Vec<float, 4>& colour,
                                std::string* const textureKey) {
         calculateTextureKeyTemplate(colour, textureKey);
       }
@@ -370,7 +370,7 @@ namespace ammonite {
       */
       namespace {
         template <unsigned int components> requires (components == 3 || components == 4)
-        GLuint loadSolidTextureTemplate(const ammonite::Vec<float, components>& colour) {
+        GLuint loadSolidTextureTemplate(const plankton::Vec<float, components>& colour) {
           //Calculate the texture's cache key
           std::string textureKey;
           calculateTextureKey(colour, &textureKey);
@@ -389,8 +389,8 @@ namespace ammonite {
           }
 
           //Convert the colour into the required format
-          ammonite::Vec<float, components> scaledColour = {0};
-          ammonite::scale(colour, 255.0f, scaledColour);
+          plankton::Vec<float, components> scaledColour = {0};
+          plankton::scale(colour, 255.0f, scaledColour);
           unsigned char data[components] = {
             (unsigned char)scaledColour[0],
             (unsigned char)scaledColour[1],
@@ -419,11 +419,11 @@ namespace ammonite {
         }
       }
 
-      GLuint loadSolidTexture(const ammonite::Vec<float, 3>& colour) {
+      GLuint loadSolidTexture(const plankton::Vec<float, 3>& colour) {
         return loadSolidTextureTemplate(colour);
       }
 
-      GLuint loadSolidTexture(const ammonite::Vec<float, 4>& colour) {
+      GLuint loadSolidTexture(const plankton::Vec<float, 4>& colour) {
         return loadSolidTextureTemplate(colour);
       }
 

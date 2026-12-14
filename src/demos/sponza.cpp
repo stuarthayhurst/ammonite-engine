@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "sponza.hpp"
@@ -11,9 +12,9 @@ namespace sponzaDemo {
   namespace {
     std::vector<AmmoniteId> loadedModelIds;
 
-    const ammonite::Vec<float, 3> cameraPosition = {5.0f, 1.5f, 0.0f};
-    const ammonite::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
-    const ammonite::Vec<float, 3> lightModelPosition = {0.0f, 20.0f, 0.0f};
+    const plankton::Vec<float, 3> cameraPosition = {5.0f, 1.5f, 0.0f};
+    const plankton::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
+    const plankton::Vec<float, 3> lightModelPosition = {0.0f, 20.0f, 0.0f};
   }
 
   bool demoExit() {
@@ -87,7 +88,7 @@ namespace sponzaDemo {
     //Set the camera position
     const AmmoniteId cameraId = ammonite::camera::getActiveCamera();
     ammonite::camera::setPosition(cameraId, cameraPosition);
-    ammonite::camera::setAngle(cameraId, ammonite::radians(270.0f), ammonite::radians(10.0f));
+    ammonite::camera::setAngle(cameraId, plankton::radians(270.0f), plankton::radians(10.0f));
 
     return true;
   }

@@ -1,11 +1,11 @@
 #include <iostream>
 #include <unordered_map>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "splash.hpp"
 
-#include "maths/vector.hpp"
 #include "utils/debug.hpp"
 #include "utils/id.hpp"
 
@@ -89,13 +89,13 @@ namespace ammonite {
     }
 
     void setSplashScreenColours(AmmoniteId targetScreenId,
-                                const ammonite::Vec<float, 3>& backgroundColour,
-                                const ammonite::Vec<float, 3>& trackColour,
-                                const ammonite::Vec<float, 3>& progressColour) {
+                                const plankton::Vec<float, 3>& backgroundColour,
+                                const plankton::Vec<float, 3>& trackColour,
+                                const plankton::Vec<float, 3>& progressColour) {
       if (splashScreenTracker.contains(targetScreenId)) {
-        ammonite::copy(backgroundColour, splashScreenTracker[targetScreenId].backgroundColour);
-        ammonite::copy(trackColour, splashScreenTracker[targetScreenId].trackColour);
-        ammonite::copy(progressColour, splashScreenTracker[targetScreenId].progressColour);
+        plankton::copy(backgroundColour, splashScreenTracker[targetScreenId].backgroundColour);
+        plankton::copy(trackColour, splashScreenTracker[targetScreenId].trackColour);
+        plankton::copy(progressColour, splashScreenTracker[targetScreenId].progressColour);
       } else {
          tangle::utils::warning << "Requested splash screen doesn't exist (ID " \
                                 << targetScreenId << ")" << std::endl;

@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 extern "C" {
@@ -16,9 +17,6 @@ extern "C" {
 #include "../enums.hpp"
 #include "../graphics/textures.hpp"
 #include "../lighting/lighting.hpp"
-#include "../maths/matrix.hpp"
-#include "../maths/quaternion.hpp"
-#include "../maths/vector.hpp"
 #include "../utils/debug.hpp"
 #include "../utils/id.hpp"
 
@@ -253,10 +251,10 @@ namespace ammonite {
         }
 
         //Initialise position data
-        ammonite::identity(modelInfo.positionData.translationMatrix);
-        ammonite::identity(modelInfo.positionData.scaleMatrix);
-        ammonite::identity(modelInfo.positionData.rotationMatrix);
-        ammonite::fromEuler(modelInfo.positionData.rotationQuat, 0.0f, 0.0f, 0.0f);
+        plankton::identity(modelInfo.positionData.translationMatrix);
+        plankton::identity(modelInfo.positionData.scaleMatrix);
+        plankton::identity(modelInfo.positionData.rotationMatrix);
+        plankton::fromEuler(modelInfo.positionData.rotationQuat, 0.0f, 0.0f, 0.0f);
 
         //Calculate model and normal matrices
         internal::calcModelMatrices(&modelInfo.positionData);
@@ -488,8 +486,8 @@ namespace ammonite {
       };
     }
 
-    AmmoniteMaterial createMaterial(const ammonite::Vec<float, 3>& diffuseColour,
-                                    const ammonite::Vec<float, 3>& specularColour) {
+    AmmoniteMaterial createMaterial(const plankton::Vec<float, 3>& diffuseColour,
+                                    const plankton::Vec<float, 3>& specularColour) {
       return {
         .diffuse = {.colour = {diffuseColour[0], diffuseColour[1], diffuseColour[2]}},
         .specular = {.colour = {specularColour[0], specularColour[1], specularColour[2]}},
@@ -499,7 +497,7 @@ namespace ammonite {
     }
 
     AmmoniteMaterial createMaterial(const std::string& diffusePath,
-                                    const ammonite::Vec<float, 3>& specularColour) {
+                                    const plankton::Vec<float, 3>& specularColour) {
       return {
         .diffuse = {.textureInfo = {.texturePath = new std::string(diffusePath),
                                     .isSrgbTexture = ASSUME_SRGB_TEXTURES}},
@@ -509,7 +507,7 @@ namespace ammonite {
       };
     }
 
-    AmmoniteMaterial createMaterial(const ammonite::Vec<float, 3>& diffuseColour,
+    AmmoniteMaterial createMaterial(const plankton::Vec<float, 3>& diffuseColour,
                                     const std::string& specularPath) {
       return {
         .diffuse = {.colour = {diffuseColour[0], diffuseColour[1], diffuseColour[2]}},

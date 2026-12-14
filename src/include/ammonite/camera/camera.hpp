@@ -1,7 +1,8 @@
 #ifndef AMMONITECAMERA
 #define AMMONITECAMERA
 
-#include "../maths/vectorTypes.hpp"
+#include <plankton/plankton.hpp>
+
 #include "../utils/id.hpp"
 #include "../visibility.hpp"
 
@@ -19,14 +20,14 @@ namespace AMMONITE_EXPOSED ammonite {
     AmmoniteId getActiveCamera();
     void setActiveCamera(AmmoniteId cameraId);
 
-    void getPosition(AmmoniteId cameraId, ammonite::Vec<float, 3>& position);
-    void getDirection(AmmoniteId cameraId, ammonite::Vec<float, 3>& direction);
+    void getPosition(AmmoniteId cameraId, plankton::Vec<float, 3>& position);
+    void getDirection(AmmoniteId cameraId, plankton::Vec<float, 3>& direction);
     double getHorizontal(AmmoniteId cameraId);
     double getVertical(AmmoniteId cameraId);
     float getFieldOfView(AmmoniteId cameraId);
 
-    void setPosition(AmmoniteId cameraId, const ammonite::Vec<float, 3>& position);
-    void setDirection(AmmoniteId cameraId, const ammonite::Vec<float, 3>& direction);
+    void setPosition(AmmoniteId cameraId, const plankton::Vec<float, 3>& position);
+    void setDirection(AmmoniteId cameraId, const plankton::Vec<float, 3>& direction);
     void setAngle(AmmoniteId cameraId, double horizontal, double vertical);
     void setFieldOfView(AmmoniteId cameraId, float fov);
 
@@ -46,12 +47,12 @@ namespace AMMONITE_EXPOSED ammonite {
       void updateActiveCameraOnPath();
 
       unsigned int addPathNode(AmmoniteId pathId,
-                               const ammonite::Vec<float, 3>& position,
+                               const plankton::Vec<float, 3>& position,
                                double horizontal, double vertical,
                                double time);
       unsigned int addPathNode(AmmoniteId pathId,
-                               const ammonite::Vec<float, 3>& position,
-                               const ammonite::Vec<float, 3>& direction,
+                               const plankton::Vec<float, 3>& position,
+                               const plankton::Vec<float, 3>& direction,
                                double time);
       void removePathNode(AmmoniteId pathId, unsigned int nodeIndex);
       unsigned int getPathNodeCount(AmmoniteId pathId);

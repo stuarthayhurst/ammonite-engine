@@ -6,6 +6,7 @@
 #include <vector>
 
 #include <ammonite/ammonite.hpp>
+#include <plankton/plankton.hpp>
 #include <tangle/tangle.hpp>
 
 #include "many-cubes.hpp"
@@ -17,10 +18,10 @@ namespace manyCubesDemo {
 
     const int unsigned lightCount = 50;
     AmmoniteId lightSourceIds[lightCount];
-    ammonite::Vec<float, 3> lightSourcePositions[lightCount] = {{0}};
+    plankton::Vec<float, 3> lightSourcePositions[lightCount] = {{0}};
 
-    const ammonite::Vec<float, 3> cameraPosition = {0.0f, 12.0f, 0.0f};
-    const ammonite::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
+    const plankton::Vec<float, 3> cameraPosition = {0.0f, 12.0f, 0.0f};
+    const plankton::Vec<float, 3> ambientLight = {0.1f, 0.1f, 0.1f};
   }
 
   bool demoExit() {
@@ -72,7 +73,7 @@ namespace manyCubesDemo {
     sideLength = (unsigned int)std::sqrt(modelCount);
     for (unsigned int x = 0; x < sideLength; x++) {
       for (unsigned int y = 0; y < sideLength; y++) {
-        const ammonite::Vec<float, 3> position = {2.0f * (float)x, 0.0f, 2.0f * (float)y};
+        const plankton::Vec<float, 3> position = {2.0f * (float)x, 0.0f, 2.0f * (float)y};
         ammonite::models::position::setPosition(loadedModelIds[((std::size_t)x * sideLength) + y],
           position);
       }
@@ -82,11 +83,11 @@ namespace manyCubesDemo {
     ammonite::lighting::properties::setAmbientLight(ambientLight);
     for (unsigned int i = 0; i < lightCount; i++) {
       lightSourceIds[i] = ammonite::lighting::createLightSource();
-      ammonite::utils::random(lightSourcePositions[i], (float)sideLength);
+      plankton::utils::random(lightSourcePositions[i], (float)sideLength);
       lightSourcePositions[i][1] = 4.0f;
 
-      ammonite::Vec<float, 3> colour = {0};
-      ammonite::utils::random(colour, 1.0f);
+      plankton::Vec<float, 3> colour = {0};
+      plankton::utils::random(colour, 1.0f);
 
       ammonite::lighting::properties::setPower(lightSourceIds[i], 50.0f);
       ammonite::lighting::properties::setColour(lightSourceIds[i], colour);
@@ -95,7 +96,7 @@ namespace manyCubesDemo {
     //Set the camera position
     const AmmoniteId cameraId = ammonite::camera::getActiveCamera();
     ammonite::camera::setPosition(cameraId, cameraPosition);
-    ammonite::camera::setAngle(cameraId, ammonite::radians(45.0f), ammonite::radians(-20.0f));
+    ammonite::camera::setAngle(cameraId, plankton::radians(45.0f), plankton::radians(-20.0f));
 
     return true;
   }
@@ -104,9 +105,9 @@ namespace manyCubesDemo {
     //Update light source positions
     for (unsigned int i = 0; i < lightCount; i++) {
       //Apply random offset
-      ammonite::Vec<float, 3> offset = {0};
-      ammonite::utils::random(offset, -1.0f, 1.0f);
-      ammonite::add(lightSourcePositions[i], offset);
+      plankton::Vec<float, 3> offset = {0};
+      plankton::utils::random(offset, -1.0f, 1.0f);
+      plankton::add(lightSourcePositions[i], offset);
 
       //Clamp to bounds
       lightSourcePositions[i][0] = std::clamp(lightSourcePositions[i][0], 0.0f, (float)sideLength);

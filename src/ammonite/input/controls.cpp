@@ -1,6 +1,8 @@
 #include <algorithm>
 #include <vector>
 
+#include <plankton/plankton.hpp>
+
 #include "controls.hpp"
 
 #include "input.hpp"
@@ -8,8 +10,6 @@
 
 #include "../camera/camera.hpp"
 #include "../engine.hpp"
-#include "../maths/angle.hpp"
-#include "../maths/vector.hpp"
 #include "../utils/id.hpp"
 
 /*
@@ -36,7 +36,7 @@ namespace ammonite {
         } multipliers;
 
         //Default to a 120 degree field of view limit
-        float fovLimit = ammonite::twoPi<float> / 3.0f;
+        float fovLimit = plankton::twoPi<float> / 3.0f;
 
         //Final sensitivities
         float movementSpeed = baseSettings.movementSpeed;
@@ -151,49 +151,49 @@ namespace ammonite {
 
         //Vector for current direction, without vertical component
         const float horizontalAngle = (float)ammonite::camera::getHorizontal(activeCameraId);
-        ammonite::Vec<float, 3> horizontalDirection = {0};
-        ammonite::calculateDirection(horizontalAngle, horizontalDirection);
+        plankton::Vec<float, 3> horizontalDirection = {0};
+        plankton::calculateDirection(horizontalAngle, horizontalDirection);
 
         //Right vector, relative to the camera
-        const float angleRight = horizontalAngle - ammonite::halfPi<float>;
-        ammonite::Vec<float, 3> right = {0};
-        ammonite::calculateDirection(angleRight, right);
+        const float angleRight = horizontalAngle - plankton::halfPi<float>;
+        plankton::Vec<float, 3> right = {0};
+        plankton::calculateDirection(angleRight, right);
 
         //Up vector, relative to the world
-        const ammonite::Vec<float, 3> worldUp = {0.0f, 1.0f, 0.0f};
+        const plankton::Vec<float, 3> worldUp = {0.0f, 1.0f, 0.0f};
 
         //Get the current camera position
-        ammonite::Vec<float, 3> position = {0};
+        plankton::Vec<float, 3> position = {0};
         ammonite::camera::getPosition(activeCameraId, position);
 
         //Determine movement direction
-        ammonite::Vec<float, 3> movementDirection = {0};
+        plankton::Vec<float, 3> movementDirection = {0};
         switch (*directionEnum) {
         case DIRECTION_FORWARD:
-          ammonite::copy(horizontalDirection, movementDirection);
+          plankton::copy(horizontalDirection, movementDirection);
           break;
         case DIRECTION_BACK:
-          ammonite::negate(horizontalDirection, movementDirection);
+          plankton::negate(horizontalDirection, movementDirection);
           break;
         case DIRECTION_UP:
-          ammonite::copy(worldUp, movementDirection);
+          plankton::copy(worldUp, movementDirection);
           break;
         case DIRECTION_DOWN:
-          ammonite::negate(worldUp, movementDirection);
+          plankton::negate(worldUp, movementDirection);
           break;
         case DIRECTION_RIGHT:
-          ammonite::copy(right, movementDirection);
+          plankton::copy(right, movementDirection);
           break;
         case DIRECTION_LEFT:
-          ammonite::negate(right, movementDirection);
+          plankton::negate(right, movementDirection);
           break;
         }
 
         //Calculate new position
-        ammonite::Vec<float, 3> positionDelta = {0};
-        ammonite::Vec<float, 3> newPosition = {0};
-        ammonite::scale(movementDirection, unitDelta, positionDelta);
-        ammonite::add(position, positionDelta, newPosition);
+        plankton::Vec<float, 3> positionDelta = {0};
+        plankton::Vec<float, 3> newPosition = {0};
+        plankton::scale(movementDirection, unitDelta, positionDelta);
+        plankton::add(position, positionDelta, newPosition);
 
         //Update the camera position
         ammonite::camera::setPosition(activeCameraId, newPosition);
@@ -220,7 +220,7 @@ namespace ammonite {
         if (isZoomActive) {
           if (button == AMMONITE_MOUSE_BUTTON_MIDDLE && action == AMMONITE_PRESSED) {
             ammonite::camera::setFieldOfView(ammonite::camera::getActiveCamera(),
-                                             ammonite::pi<float> / 4.0f);
+                                             plankton::pi<float> / 4.0f);
           }
         }
       }
@@ -237,7 +237,7 @@ namespace ammonite {
 
           //Update the camera, restricting vertical movement
           const double newVerticalAngle = verticalAngle - (controlSettings.mouseSpeed * yOffset);
-          const double limit = ammonite::radians(90.0);
+          const double limit = plankton::radians(90.0);
           ammonite::camera::setAngle(activeCameraId, horizontalAngle,
                                      std::clamp(newVerticalAngle, -limit, limit));
         }
