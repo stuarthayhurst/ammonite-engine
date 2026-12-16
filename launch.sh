@@ -1,11 +1,8 @@
 #!/bin/bash
 
-#Run a built object using the locally built libraries
+#Run the graphical demo using the locally built libraries
 #  - To run using the system libraries, just execute the binary directly
-#Use --maths to run the maths tests
-#Don't specify either of the above to run the graphical demo
 
-#Use --loop to repeatedly run a target (ignored for the default demo)
 #Use --valgrind to run the selected target through valgrind (ignored for loop mode)
 #  - Set USE_VALGRIND_PATH to use a specific path to the valgrind binary
 #Any unrecognised arguments will be passed to the target
@@ -18,21 +15,13 @@ fi
 
 NEW_LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$buildDir:libtangle/build"
 
-target=""
+target="$buildDir/demo"
 targetArgs=()
-
-loopRequested="false"
 valgrindRequested="false"
 
 #Match arguments, filtering out arguments handled by launch.sh
 for arg in "$@"; do
   case "$arg" in
-    --maths)
-      target="$buildDir/mathsTest"
-      ;;
-    --loop)
-      loopRequested="true"
-      ;;
     --valgrind)
       valgrindRequested="true"
       ;;
@@ -41,12 +30,6 @@ for arg in "$@"; do
       ;;
   esac
 done
-
-#Default to running the demo, disable loop mode if triggered
-if [[ "$target" == "" ]]; then
-  target="$buildDir/demo"
-  loopRequested="false"
-fi
 
 #Check that the selected target exists
 if [[ ! -f "$target" ]]; then
@@ -72,18 +55,9 @@ if [[ "$valgrindRequested" == "true" ]]; then
   fi
 fi
 
-#Run the target in a loop or just once
-if [[ "$loopRequested" == "true" ]]; then
-  while true; do
-    if ! LD_LIBRARY_PATH="$NEW_LD_LIBRARY_PATH" "$target" "${targetArgs[@]}"; then
-      exit 1
-    fi
-  done
+#Run the target, with valgrind if configured to
+if [[ "$USE_VALGRIND_PATH" == "" ]]; then
+  LD_LIBRARY_PATH="$NEW_LD_LIBRARY_PATH" "$target" "${targetArgs[@]}"
 else
-  #Use valgrind if configured to
-  if [[ "$USE_VALGRIND_PATH" == "" ]]; then
-    LD_LIBRARY_PATH="$NEW_LD_LIBRARY_PATH" "$target" "${targetArgs[@]}"
-  else
-    LD_LIBRARY_PATH="$NEW_LD_LIBRARY_PATH" "$USE_VALGRIND_PATH" --leak-check=full "$target" "${targetArgs[@]}"
-  fi
+  LD_LIBRARY_PATH="$NEW_LD_LIBRARY_PATH" "$USE_VALGRIND_PATH" --leak-check=full "$target" "${targetArgs[@]}"
 fi
