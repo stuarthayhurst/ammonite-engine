@@ -36,8 +36,8 @@
   - No error contexts are supported with `KHR_no_error`
 
 ## Building + installing libammonite:
-  - Set up `libtangle`, optionally using the [submodule](#libtangle)
-  - Set up `libplankton`, optionally using the [submodule](#libplankton)
+  - Set up `libtangle`, optionally using the [submodule](#submodules)
+  - Set up `libplankton`, optionally using the [submodule](#submodules)
   - `make library`
   - `sudo make install`
   - Optionally, run `sudo make headers` to install the headers
@@ -114,33 +114,24 @@
     - `libdecor-0-0 libdecor-0-plugin-1-gtk` are required for Wayland window decorations
     - `libtangle`
       - This can be provided by the system or used in-place
-      - The [submodule](#libtangle) can be used to provide both options
+      - The [submodule](#submodules) can be used to provide both options
     - `libplankton`
       - This can be provided by the system or used in-place
-      - The [submodule](#libplankton) can be used to provide both options
+      - The [submodule](#submodules) can be used to provide both options
   - ### Linting:
     - `clang-tidy (22+)`
   - ### Icons:
     - `inkscape optipng`
 
-## libtangle:
-  - Run `./scripts/update-submodules.sh` to clone the `libtangle` submodule
+## Submodules:
+  - Run `./scripts/update-submodules.sh` to clone the submodules
     - Alternatively, pass `--recurse-submodules` when cloning this repository
   - Run `./scripts/build-libtangle.sh` to build `libtangle`
-  - Alternatively, `./scripts/update-libtangle.sh` will combine these steps
-  - To use `libtangle` as part of the system instead of in-place:
+    - Alternatively, `./scripts/update-libtangle.sh` will update and rebuild it
+  - To use system copies of the submodules instead of the in-place copies:
     - Run `sudo make -C libtangle install headers`
-    - Pass `USE_SYSTEM=true` to any `make` commands to use the system copy of `libtangle`
-      - For client code compilation recipes, this will also attempt to use the system copy of Ammonite
-      - Make sure Ammonite is installed to the system before using `USE_SYSTEM=true make build`
-      - The library can be built separately using `make library`, then installed with `sudo make install headers`
-
-## libplankton:
-  - Run `./scripts/update-submodules.sh` to clone the `libplankton` submodule
-    - Alternatively, pass `--recurse-submodules` when cloning this repository
-  - To use `libplankton` as part of the system instead of in-place:
     - Run `sudo make -C libplankton headers`
-    - Pass `USE_SYSTEM=true` to any `make` commands to use the system copy of `libplankton`
+    - Pass `USE_SYSTEM=true` to any `make` commands to use the system copies
       - For client code compilation recipes, this will also attempt to use the system copy of Ammonite
       - Make sure Ammonite is installed to the system before using `USE_SYSTEM=true make build`
       - The library can be built separately using `make library`, then installed with `sudo make install headers`
