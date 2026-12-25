@@ -38,11 +38,11 @@ process = subprocess.Popen(commandString, shell=True, stdout=slave,
 os.close(slave)
 
 #Extract command's output
-output = []
+rawOutput = []
 finished = False
 while True:
   try:
-    data = os.read(master, 1024).decode()
+    rawData = os.read(master, 1024)
   except OSError as e:
     #Quit when the process finishes and the buffer has been consumed
     break
@@ -50,7 +50,7 @@ while True:
     #Quit when cancelled
     exit(1)
 
-  if not data:
+  if not rawData:
     #Quit if no data remains and the process had already finished
     if finished:
       break
@@ -59,9 +59,10 @@ while True:
     if process.poll():
       finished = True
 
-  output.append(data)
+  rawOutput.append(rawData)
 
-output = "".join(output)
+output = b"".join(rawOutput)
+output = output.decode()
 
 #Get the return code
 finished = False
