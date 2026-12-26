@@ -12,17 +12,6 @@ INSTALL_DIR ?= $(PREFIX_DIR)/lib
 HEADER_DIR ?= $(PREFIX_DIR)/include
 PKG_CONF_INSTALL_DIR ?= $(INSTALL_DIR)/pkgconfig
 
-LIBRARY_VERSION := $(shell pkg-config --modversion data/ammonite.pc)
-
-LIBRARY_NAME_FULL := libammonite.so.$(LIBRARY_VERSION)
-LIBRARY_NAME_MINOR := $(basename $(LIBRARY_NAME_FULL))
-LIBRARY_NAME_MAJOR := $(basename $(LIBRARY_NAME_MINOR))
-LIBRARY_NAME_BASE := $(basename $(LIBRARY_NAME_MAJOR))
-
-#Names and files that link to the build library
-LIBRARY_LINK_NAMES := $(LIBRARY_NAME_BASE) $(LIBRARY_NAME_MAJOR) $(LIBRARY_NAME_MINOR)
-LIBRARY_LINK_FILES := $(addprefix $(BUILD_DIR)/,$(LIBRARY_LINK_NAMES))
-
 AMMONITE_OBJECTS_SOURCE := $(shell ls ./src/ammonite/**/*.cpp)
 AMMONITE_HEADERS_SOURCE := $(shell ls ./src/ammonite/**/*.hpp)
 AMMONITE_INCLUDE_HEADERS_SOURCE += $(shell ls ./src/include/ammonite/**/*.hpp)
@@ -150,11 +139,25 @@ ifneq ($(USE_SYSTEM),true)
   CLIENT_REQUIRES := $(subst plankton,$(PLANKTON_PKG_CONF_FILE),$(CLIENT_REQUIRES))
 endif
 
+#Determine library name and version
+LIBRARY_VERSION := $(shell pkg-config $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) \
+                     --modversion data/ammonite.pc)
+LIBRARY_NAME_FULL := libammonite.so.$(LIBRARY_VERSION)
+LIBRARY_NAME_MINOR := $(basename $(LIBRARY_NAME_FULL))
+LIBRARY_NAME_MAJOR := $(basename $(LIBRARY_NAME_MINOR))
+LIBRARY_NAME_BASE := $(basename $(LIBRARY_NAME_MAJOR))
+
+#Names and files that link to the build library
+LIBRARY_LINK_NAMES := $(LIBRARY_NAME_BASE) $(LIBRARY_NAME_MAJOR) $(LIBRARY_NAME_MINOR)
+LIBRARY_LINK_FILES := $(addprefix $(BUILD_DIR)/,$(LIBRARY_LINK_NAMES))
+
 #Library arguments
 LIBRARY_CXXFLAGS := $(CXXFLAGS) -fpic $(CFLAGS_PRIVATE) -DAMMONITE_VERSION=$(LIBRARY_VERSION) \
-                    $(shell pkg-config $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) --cflags $(REQUIRES_PRIVATE))
+                    $(shell pkg-config $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) \
+                      --cflags $(REQUIRES_PRIVATE))
 LIBRARY_LDFLAGS := $(LDFLAGS) "-Wl,-soname,$(LIBRARY_NAME_MINOR)" $(LDFLAGS_PRIVATE) \
-                   $(shell pkg-config $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) --libs $(REQUIRES_PRIVATE))
+                   $(shell pkg-config $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) \
+                     --libs $(REQUIRES_PRIVATE))
 
 #Determine where to look for libammonite
 ifneq ($(USE_SYSTEM),true)
@@ -169,8 +172,12 @@ ifneq ($(USE_SYSTEM),true)
 endif
 
 #Only evaluate client arguments when used, to avoid errors when building libammonite for system installation
-CLIENT_CXXFLAGS = $(CXXFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) --cflags $(CLIENT_REQUIRES))
-CLIENT_LDFLAGS = $(LDFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) $(TANGLE_PKG_CONF_ARGS) $(PLANKTON_PKG_CONF_ARGS) --libs $(CLIENT_REQUIRES))
+CLIENT_CXXFLAGS = $(CXXFLAGS) \
+                  $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) $(TANGLE_PKG_CONF_ARGS) \
+                    $(PLANKTON_PKG_CONF_ARGS) --cflags $(CLIENT_REQUIRES))
+CLIENT_LDFLAGS = $(LDFLAGS) \
+                 $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) $(TANGLE_PKG_CONF_ARGS) \
+                 $(PLANKTON_PKG_CONF_ARGS) --libs $(CLIENT_REQUIRES))
 
 #Recipe-specific client arguments
 DEMO_EXTRA_LDFLAGS := -lm
