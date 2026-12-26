@@ -255,7 +255,7 @@ $(OBJECT_DIR)/ammonite/%.$(DEBUG_LINT_STRING): ./src/ammonite/% .clang-tidy $(AM
 	@touch "$@"
 
 
-.PHONY: build all demo debug debug-all library headers install uninstall lint_compile_commands run_lint lint clean cache icons
+.PHONY: build all demo debug debug-all library headers install uninstall lint_compile_commands run_lint lint lint-all clean cache icons
 
 
 # --------------------------------
@@ -315,6 +315,7 @@ lint_compile_commands:
 run_lint: $(LINT_FILES)
 lint: lint_compile_commands
 	@$(MAKE) --no-print-directory run_lint
+lint-all: lint
 
 # --------------------------------
 # Utility / support phony recipes

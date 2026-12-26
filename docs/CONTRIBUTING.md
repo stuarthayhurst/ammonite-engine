@@ -12,7 +12,7 @@
 
 ## Build system:
   - ### Targets:
-    - `build`, `all`, `debug`, `library`, `demo` and `lint` support `-j[CORE COUNT]`
+    - `build`, `all`, `debug`, `library`, `demo` and `lint-*` support `-j[CORE COUNT]`
     - `make build` - Builds the demo
     - `make all` - Builds the demo
     - `make debug` - Runs `make build` in debug mode
