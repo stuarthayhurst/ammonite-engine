@@ -11,6 +11,9 @@ import subprocess
 #Disclaimer: This isn't general purpose, and probably won't work for another project
 #This specifically works with the behaviour of this project's Makefile
 
+#Changes must by copied to libtangle (https://github.com/stuarthayhurst/libtangle)
+#Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+
 def lockedPrint(output, ending, lockFile):
   fcntl.flock(lockFile, fcntl.LOCK_EX)
   print(output, end = ending)

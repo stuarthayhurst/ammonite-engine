@@ -1,3 +1,6 @@
+#Changes must by copied to libtangle (https://github.com/stuarthayhurst/libtangle)
+#Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+
 SHELL := bash -O globstar
 TIDY ?= clang-tidy
 
