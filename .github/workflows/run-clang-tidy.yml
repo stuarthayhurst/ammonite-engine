@@ -35,4 +35,4 @@ jobs:
 
     - name: Run the global linting target
       run: |
-        TIDY="clang-tidy-22" ${{ matrix.options }} make lint -j$(nproc)
+        TIDY="clang-tidy-22" ${{ matrix.options }} make lint-all -j$(nproc)
