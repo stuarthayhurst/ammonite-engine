@@ -21,6 +21,7 @@ namespace ammonite {
   namespace {
     const char* engineName = "Ammonite Engine";
     const char* engineVersion = EXPAND_MACRO_STRING(AMMONITE_VERSION);
+    const char* engineCommit = EXPAND_MACRO_STRING(AMMONITE_COMMIT);
 
     void* threadPool = nullptr;
 
@@ -45,6 +46,10 @@ namespace ammonite {
 
   std::string_view getEngineVersion() {
     return engineVersion;
+  }
+
+  std::string_view getEngineCommit() {
+    return engineCommit;
   }
 
   bool setupEngine(const std::string& shaderPath, unsigned int width,

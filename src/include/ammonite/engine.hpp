@@ -10,6 +10,7 @@
 namespace AMMONITE_EXPOSED ammonite {
   std::string_view getEngineName();
   std::string_view getEngineVersion();
+  std::string_view getEngineCommit();
 
   bool setupEngine(const std::string& shaderPath, unsigned int width,
                    unsigned int height, const std::string& title);
