@@ -181,6 +181,7 @@ namespace {
     tangle::utils::normal << "  'camera' [mode] [key] [value] : Get / set camera properties" << std::endl;
     tangle::utils::normal << "  'path' [action] [id] [option] : Manage recorded camera paths" << std::endl;
     tangle::utils::normal << "  'models'                      : Dump model system data (debug mode)" << std::endl;
+    tangle::utils::normal << "  'version'                     : Return the engine version" << std::endl;
     tangle::utils::normal << "  'exit / resume'               : Exit the command system" << std::endl;
     tangle::utils::normal << "  'stop'                        : Stop the program" << std::endl;
     tangle::utils::normal << " - Leave [key] blank to list keys" << std::endl;
@@ -733,6 +734,15 @@ namespace {
 }
 
 namespace {
+  ReturnActionEnum versionCommand(const std::vector<std::string>&) {
+    tangle::utils::normal << "Running Ammonite v" << ammonite::getEngineVersion() \
+                          << " (" << ammonite::getEngineCommit() << ")" << std::endl;
+
+    return CONTINUE;
+  }
+}
+
+namespace {
   ReturnActionEnum exitCommand(const std::vector<std::string>&) {
     return EXIT_COMMANDS;
   }
@@ -757,6 +767,7 @@ namespace commands {
       {"camera", {cameraCommand}},
       {"path", {pathCommand}},
       {"models", {modelDumpCommand}},
+      {"version", {versionCommand}},
       {"exit", {exitCommand}}, {"resume", {exitCommand}},
       {"stop", {stopCommand}}
     };
