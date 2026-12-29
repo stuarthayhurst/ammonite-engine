@@ -735,8 +735,9 @@ namespace {
 
 namespace {
   ReturnActionEnum versionCommand(const std::vector<std::string>&) {
-    tangle::utils::normal << "Running Ammonite v" << ammonite::getEngineVersion() \
-                          << " (" << ammonite::getEngineCommit() << ")" << std::endl;
+    tangle::utils::normal << "Running " << ammonite::getEngineName() \
+                          << " v" << ammonite::getEngineVersion() << " (" \
+                          << ammonite::getEngineCommit() << ")" << std::endl;
 
     return CONTINUE;
   }
