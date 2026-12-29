@@ -19,7 +19,11 @@
 
 namespace ammonite {
   namespace {
+#ifdef AMMONITE_DEBUG
+    const char* engineName = "Ammonite Engine (DEBUG)";
+#else
     const char* engineName = "Ammonite Engine";
+#endif
     const char* engineVersion = EXPAND_MACRO_STRING(AMMONITE_VERSION);
     const char* engineCommit = EXPAND_MACRO_STRING(AMMONITE_COMMIT);
 
