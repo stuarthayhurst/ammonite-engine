@@ -1,5 +1,5 @@
-//Changes must by copied to libtangle (https://github.com/stuarthayhurst/libtangle)
-//Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+//Changes must be copied to libtangle (https://github.com/stuarthayhurst/libtangle)
+//Changes must be copied to libplankton (https://github.com/stuarthayhurst/libplankton)
 
 #include <chrono>
 #include <ctime>

@@ -6,8 +6,8 @@ import json
 #Disclaimer: This isn't general purpose, and probably won't work for another project
 #This specifically works with the behaviour of this project's Makefile
 
-#Changes must by copied to libtangle (https://github.com/stuarthayhurst/libtangle)
-#Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+#Changes must be copied to libtangle (https://github.com/stuarthayhurst/libtangle)
+#Changes must be copied to libplankton (https://github.com/stuarthayhurst/libplankton)
 
 #Determine the project root, output file path, the compiler and source file
 scriptPath = os.path.dirname(os.path.realpath(__file__))
