@@ -3,7 +3,7 @@
 #Run the graphical demo using the locally built libraries
 #  - To run using the system libraries, just execute the binary directly
 
-#Use --valgrind to run the selected target through valgrind (ignored for loop mode)
+#Use --valgrind to run the selected target through valgrind
 #  - Set USE_VALGRIND_PATH to use a specific path to the valgrind binary
 #Any unrecognised arguments will be passed to the target
 
