@@ -1,0 +1,68 @@
+# This workflow will build the engine
+name: Whole engine compilation
+
+on:
+  push:
+    branches: '**'
+  pull_request:
+    branches: '**'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [{runner: ubuntu-26.04, arch: x86-64}, {runner: ubuntu-26.04-arm, arch: unset}]
+        compiler: [{package: g++-16, command: g++-16}, {package: clang-19, command: clang++-19}]
+        stdlib: [libstdc++-16-dev]
+    runs-on: ${{ matrix.os.runner }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: 'recursive'
+    - name: Set up Python 3.15
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.15'
+
+    - name: Install build dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends make pkg-config
+        sudo apt-get install ${{ matrix.compiler.package }} ${{ matrix.stdlib }}
+        sudo apt-get install --no-install-recommends libglm-dev libglfw3-dev libepoxy-dev libstb-dev libassimp-dev
+
+    - name: Set up libtangle
+      run: |
+        ./scripts/build-libtangle.sh
+
+    - name: Install submodules
+      run: |
+        make -C libtangle install headers
+        make -C libtangle clean
+        make -C libplankton headers
+
+    - name: Install library headers
+      run: |
+        make headers
+
+    - name: Build the library in system mode
+      run: |
+        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make library -j$(nproc)
+
+    - name: Install the built library
+      run: |
+        sudo make install
+
+    - name: Build the demo in system mode
+      run: |
+        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make build -j$(nproc)
+
+    - name: Check that all libraries are found
+      run: |
+        if [[ ! -f build/libammonite.so ]]; then exit 1; fi
+        if [[ ! -f build/demo ]]; then exit 1; fi
+        if [[ "$(ldd build/libammonite.so |grep 'not found' -c)" != "0" ]]; then exit 1; fi
+        if [[ "$(ldd build/demo |grep 'not found' -c)" != "0" ]]; then exit 1; fi
