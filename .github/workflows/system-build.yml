@@ -1,5 +1,5 @@
-# This workflow will build the engine
-name: Whole engine compilation
+# This workflow will build the engine, using system libraries
+name: System library engine compilation
 
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
 
     - name: Install library headers
       run: |
-        make headers
+        sudo make headers
 
     - name: Build the library in system mode
       run: |
