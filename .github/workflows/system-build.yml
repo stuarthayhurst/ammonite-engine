@@ -40,9 +40,9 @@ jobs:
 
     - name: Install submodules
       run: |
-        make -C libtangle install headers
+        sudo make -C libtangle install headers
+        sudo make -C libplankton headers
         make -C libtangle clean
-        make -C libplankton headers
 
     - name: Install library headers
       run: |
