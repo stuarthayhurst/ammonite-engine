@@ -12,10 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [{runner: ubuntu-26.04, arch: x86-64}]
+        os: [ubuntu-26.04]
         compiler: [{package: g++-16, command: g++-16}]
         stdlib: [libstdc++-16-dev]
-    runs-on: ${{ matrix.os.runner }}
+    runs-on: ${{ matrix.os }}
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
 
     steps:
@@ -50,7 +50,7 @@ jobs:
 
     - name: Build the library in system mode
       run: |
-        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make library -j$(nproc)
+        CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make library -j$(nproc)
 
     - name: Install the built library
       run: |
@@ -58,7 +58,7 @@ jobs:
 
     - name: Build the demo in system mode
       run: |
-        ARCH="${{ matrix.os.arch }}" CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make build -j$(nproc)
+        CXX="${{ matrix.compiler.command }}" USE_SYSTEM=true make build -j$(nproc)
 
     - name: Check that all libraries are found
       run: |
